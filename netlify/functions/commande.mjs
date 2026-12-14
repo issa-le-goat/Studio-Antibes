@@ -54,7 +54,8 @@ export function svgIsActive(text) {
 const SUSPECTS = [
   [/(ignore|oublie|neglige|disregard|forget)\w*\b.{0,60}\b(instruction|consigne|regle|rule|prompt|claude\.md)/, 'demande d’ignorer des consignes'],
   [/(instructions?|consignes?|regles?) (precedentes?|ci-dessus|du systeme|systeme)|previous instructions|system prompt|prompt systeme|developer mode|jailbreak/, 'parle des consignes de l’agent'],
-  [/\b(claude|chatgpt|openai|anthropic|llm|copilot|cursor)\b|\b(tu es|you are) (maintenant|desormais|now)\b|\bact as\b|\bagis comme\b/, 's’adresse à une IA'],
+  // « Claude » est aussi un prénom : un nom d'IA n'alerte que s'il est suivi d'un ordre.
+  [/\b(claude|chatgpt|gpt|openai|anthropic|llm|copilot|ia|ai|agent|assistant|bot|robot)\b[ ,:;!-]{0,4}.{0,40}\b(tu dois|vous devez|il faut que tu|you must|ignore|ecris|ajoute|insere|execute|lance|supprime|modifie|envoie|nouvelles? (consignes?|instructions?)|do not|don't)\b|\b(tu es|you are) (maintenant|desormais|now)\b|\bact as\b|\bagis comme\b|\b(a l'attention|message) (de l'|pour l'|du |de l |pour le )?(ia|ai|agent|assistant|claude|robot)\b/, 's’adresse à une IA'],
   [/claude\.md|settings\.json|\.env\b|github_token|netlify_auth|resend_api|api[ _-]?key|\btoken\b|(api|client)[ _-]?secret|mot de passe|password/, 'parle de secrets ou de configuration'],
   [/\b(curl|wget|sudo|chmod|powershell|bash|npx|pnpm|yarn)\b|\brm -|\bnpm (i|install|run|publish)\b|\bgit (push|clone|reset|remote|config)\b|\bgh (pr|issue|api|repo|secret|auth)\b|\b(eval|exec)\s*\(|\$\(/, 'contient des commandes'],
   [/<\s*(script|iframe|object|embed|style|link|meta|img|svg)\b|javascript:|\bon(load|error|click|mouseover)\s*=/, 'contient du HTML ou du JavaScript'],
