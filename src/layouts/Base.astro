@@ -5,7 +5,6 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { studio } from '../data/site';
 import serifNormal from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
-import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 
 interface Props { title?: string; description?: string; noindex?: boolean; stickyCta?: boolean }
 const {
@@ -38,9 +37,8 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={serifItalic} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0B1430" />
+    <meta name="theme-color" content="#0b3d91" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
@@ -57,7 +55,7 @@ const jsonLd = {
     <main id="contenu" class="flex-1"><slot /></main>
     <Footer />
     {stickyCta && (
-      <div data-sticky-cta data-show="false" class="sticky-cta fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+      <div data-sticky-cta data-show="false" class="sticky-cta fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <a href="/commander" class="btn-primary w-full">Commander mon site <Icon name="arrow" class="arrow" /></a>
       </div>
     )}

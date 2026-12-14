@@ -1,25 +1,23 @@
 ---
 const etapes = [
-  { n: '01', quand: 'J+0', titre: 'Top départ', texte: 'Vous remplissez le formulaire en 5 minutes, je vous rappelle pour valider le devis. Le compteur démarre à réception de l’acompte et de vos contenus : textes, logo, photos.' },
-  { n: '02', quand: 'J+2', titre: 'Maquette en 48 h', texte: 'Vous recevez un lien vers votre futur site. Vous demandez des retouches, je les fais.' },
-  { n: '03', quand: 'J+3', titre: 'Mise en ligne', texte: 'Votre site est en ligne sur votre nom de domaine et déclaré à Google. Il apparaît en général dans les résultats en quelques jours à quelques semaines.' },
+  { quand: 'J+0', titre: 'Top départ', texte: 'Formulaire en 5 minutes, puis je vous rappelle. Le compteur part à réception de l’acompte et de vos contenus.' },
+  { quand: 'J+2', titre: 'La maquette', texte: 'Vous recevez le lien de votre futur site et demandez vos retouches.' },
+  { quand: 'J+3', titre: 'En ligne', texte: 'Le site est sur votre nom de domaine et déclaré à Google. Il apparaît dans les résultats en quelques jours à quelques semaines.' },
 ];
 ---
-<section id="methode" class="theme-dark grain scroll-mt-16 overflow-hidden">
+<section id="methode" class="scroll-mt-16 bg-coral text-night">
   <div class="section">
-    <div class="max-w-3xl">
-      <p class="kicker">04 / Comment ça marche</p>
-      <h2 data-split class="h2-size">Trois étapes, trois jours</h2>
-    </div>
-    <ol class="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
-      {etapes.map((e) => (
-        <li class="glass rounded-3xl p-7 md:p-8">
-          <span class="tnum font-serif text-6xl leading-none text-coral">{e.quand}</span>
-          <h3 class="mt-8 text-2xl">{e.titre}</h3>
-          <p class="mt-3 leading-relaxed text-mist">{e.texte}</p>
+    <p class="tag">Comment ça marche</p>
+    <h2 class="h2-size mt-6">Trois étapes, trois jours</h2>
+    <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
+      {etapes.map((e, i) => (
+        <li class:list={['border-t-2 border-night pt-6 md:pr-8', i > 0 && 'md:pl-8 md:border-l-0']}>
+          <p class="tnum font-serif text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.85]">{e.quand}</p>
+          <h3 class="mt-6 text-2xl">{e.titre}</h3>
+          <p class="mt-2">{e.texte}</p>
         </li>
       ))}
     </ol>
-    <p class="mt-8 max-w-2xl text-mist" data-reveal>Formule Premium (réservation ou boutique en ligne) : mise en ligne sous 7 jours.</p>
+    <p class="mt-12 font-medium">Formule Premium, avec réservation ou boutique : mise en ligne sous 7 jours.</p>
   </div>
 </section>

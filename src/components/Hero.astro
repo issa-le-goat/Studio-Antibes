@@ -2,110 +2,53 @@
 import MiniSite from './MiniSite.astro';
 import Icon from './Icon.astro';
 import { offres } from '../data/offres';
-import { realisations } from '../data/realisations';
 import { studio } from '../data/site';
 
-const prixMin = parseInt(offres[0]?.prix ?? '0', 10);
-const fleur = realisations[0]?.apercu;
-const etapes = [
-  { quand: 'J+0', label: 'Commande' },
-  { quand: 'J+2', label: 'Maquette 48 h' },
-  { quand: 'J+3', label: 'En ligne 72 h' },
+const reperes = [
+  { label: 'Maquette', valeur: '48 h' },
+  { label: 'En ligne', valeur: '72 h' },
+  { label: 'À partir de', valeur: offres[0]?.prix ?? '' },
 ];
 ---
-<section data-hero class="theme-dark mesh grain overflow-hidden">
-  <div class="mx-auto max-w-6xl px-6 pt-14 pb-20 md:pt-20 md:pb-28">
-    <p class="kicker rise">Studio web à {studio.ville}, {studio.departement}</p>
-    <h1 class="hero-title max-w-5xl text-[clamp(3.25rem,9.6vw,7.5rem)] leading-[0.95]">
-      {['Votre', 'site', 'pro', 'en'].map((m, i) => <><span class="w"><span style={`--i:${i}`}>{m}</span></span>{' '}</>)}<span class="w"><span style="--i:4"><em class="text-coral">72&nbsp;h</em></span></span>
+<section data-hero class="relative overflow-x-clip">
+  <div class="wrap grid gap-x-14 pt-10 md:grid-cols-2 md:pt-14">
+    <div class="md:col-start-1 md:row-start-1">
+    <p class="tag rise text-ink-2">Studio web à {studio.ville}, {studio.departement}</p>
+    <h1 class="rise mt-6 text-[clamp(3.25rem,12.4vw,11.5rem)] md:whitespace-nowrap leading-[0.88] tracking-[-0.035em]" style="--d:60ms">
+      Votre site pro<br />en <span class="whitespace-nowrap text-med">72&nbsp;h</span>
     </h1>
+    </div>
 
-    <div class="mt-12 grid items-start gap-14 md:mt-16 md:grid-cols-[1fr_1.15fr] md:gap-16">
-      <div class="rise md:pt-4" style="--d:120ms">
-        <p class="max-w-[30rem] text-lg leading-relaxed text-mist md:text-xl">
-          Pour les commerçants et artisans de Dreux et des alentours : un site clair, rapide et pensé pour Google, en ligne 72 h après réception de l’acompte et de vos contenus.
+      <div class="rise mt-10 md:col-start-1 md:row-start-2 md:mt-12" style="--d:120ms">
+        <p class="max-w-[27rem] text-xl leading-relaxed text-ink-2">
+          Pour les commerçants et artisans du Drouais. Un site clair et rapide, compté à partir de votre acompte et de vos contenus.
         </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/commander" class="btn-primary h-14 px-7 text-lg" data-magnetic>Commander mon site <Icon name="arrow" class="arrow" /></a>
-          <a href="#offres" class="btn-ghost h-14 px-7">Voir les tarifs</a>
-        </div>
-        <dl class="mt-14 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
-          <div><dt class="text-sm text-mist">Maquette</dt><dd class="tnum mt-1 font-serif text-5xl"><span data-count="48" data-suffix=" h">48 h</span></dd></div>
-          <div><dt class="text-sm text-mist">En ligne</dt><dd class="tnum mt-1 font-serif text-5xl"><span data-count="72" data-suffix=" h">72 h</span></dd></div>
-          <div><dt class="text-sm text-mist">Dès</dt><dd class="tnum mt-1 font-serif text-5xl"><span data-count={prixMin} data-suffix=" €">{prixMin} €</span></dd></div>
+        <a href="/commander" class="btn-primary mt-8 h-14 px-7 text-lg">Commander mon site <Icon name="arrow" class="arrow" /></a>
+        <dl class="mt-10 max-w-sm space-y-2 text-ink-2">
+          {reperes.map((r) => (
+            <div class="leader"><dt>{r.label}</dt><span class="leader-dots" aria-hidden="true"></span><dd class="tnum font-medium text-ink">{r.valeur}</dd></div>
+          ))}
         </dl>
-        <!-- Avant le premier affichage : les compteurs partent de 0 (sauf mouvement réduit) -->
-        <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-count]').forEach(function(e){e.textContent='0'+(e.dataset.suffix||'')})</script>
       </div>
 
-      <figure class="rise" style="--d:200ms">
-        <div data-tilt class="relative will-change-transform [transform-style:preserve-3d]">
-          <div data-swap class="grid shadow-[0_40px_100px_-30px_rgba(0,0,0,0.7)] [&>*]:[grid-area:1/1]">
-            <div data-slide data-state="in">
-              <MiniSite
-                domaine="boulangerie-exemple.fr"
-                nom="Le Fournil du Marché"
-                metier="Boulangerie artisanale · Dreux"
-                accroche="Pain au levain, cuit sur place chaque matin"
-                cta="Appeler"
-                palette={{ fond: '#f6eddc', marque: '#7a3e12', texte: '#2b1a0c', doux: '#efe1c6' }}
-                lignes={[
-                  { label: 'Baguette tradition', valeur: '1,30 €' },
-                  { label: 'Pain de campagne', valeur: '3,90 €' },
-                  { label: 'Croissant au beurre', valeur: '1,20 €' },
-                  { label: 'Tarte aux pommes (6 p.)', valeur: '16,50 €' },
-                ]}
-                horaires="Mar – sam 6 h 30 – 19 h 30, dim 7 h – 13 h"
-              />
-            </div>
-            {fleur && (
-              <div data-slide data-state="out" aria-hidden="true">
-                <MiniSite {...fleur} metier="Fleuriste · Dreux" horaires="Mar – sam 9 h – 19 h, dim 9 h – 13 h" />
-              </div>
-            )}
-          </div>
-        </div>
-
-        <figcaption data-timeline class="mt-10" aria-label="Commande à J+0, maquette à J+2, mise en ligne à J+3">
-          <div class="relative mx-1.5 h-px bg-white/15">
-            <span data-bar class="absolute inset-0 origin-left bg-gradient-to-r from-coral via-coral to-sky"></span>
-            {etapes.map((_, i) => (
-              <span class="tl-dot absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full" style={`left:${(i / (etapes.length - 1)) * 100}%;--k:${i}`}></span>
-            ))}
-          </div>
-          <ol class="mt-5 grid grid-cols-3 text-sm">
-            {etapes.map((e, i) => (
-              <li class:list={['tl-step', i === 1 && 'text-center', i === 2 && 'text-right']} style={`--k:${i}`}>
-                <span class="stamp block">{e.quand}</span>
-                <span class="tl-label mt-1 block">{e.label}</span>
-              </li>
-            ))}
-          </ol>
-        </figcaption>
+      <!-- La maquette déborde sur la section suivante -->
+      <figure class="rise relative z-10 mt-12 -mb-24 md:col-start-2 md:row-span-2 md:row-start-1 md:self-end md:-mb-40" style="--d:180ms">
+        <MiniSite
+          domaine="boulangerie-exemple.fr"
+          nom="Le Fournil du Marché"
+          metier="Boulangerie artisanale · Dreux"
+          accroche="Pain au levain, cuit sur place chaque matin"
+          cta="Appeler"
+          palette={{ fond: '#f6eddc', marque: '#7a3e12', texte: '#2b1a0c', doux: '#efe1c6' }}
+          lignes={[
+            { label: 'Baguette tradition', valeur: '1,30 €' },
+            { label: 'Pain de campagne', valeur: '3,90 €' },
+            { label: 'Croissant au beurre', valeur: '1,20 €' },
+            { label: 'Tarte aux pommes (6 p.)', valeur: '16,50 €' },
+          ]}
+          horaires="Mar – sam 6 h 30 – 19 h 30, dim 7 h – 13 h"
+        />
+        <figcaption class="sr-only">Exemple : le site d’une boulangerie de Dreux, formule Essentiel</figcaption>
       </figure>
-    </div>
   </div>
 </section>
-
-<style>
-  /* État final (sans animation) */
-  .tl-dot { background: var(--color-coral); box-shadow: 0 0 0 4px var(--color-night); }
-  .tl-label { color: white; }
-  [data-slide] { transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out), visibility 0.7s; }
-  [data-slide][data-state='out'] { opacity: 0; translate: 0 -12px; visibility: hidden; }
-  [data-tilt] { transition: transform 0.6s var(--ease-out); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    /* Titre mot par mot : en CSS, dès le premier affichage */
-    :global(.js) .hero-title .w > span { animation: word-up 1.1s var(--ease-out) both; animation-delay: calc(var(--i) * 80ms + 50ms); }
-    @keyframes word-up { from { transform: translateY(115%); } }
-
-    /* Timeline : la barre se remplit, puis chaque étape s'allume */
-    :global(.js) [data-bar] { animation: bar-fill 2.4s 0.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
-    @keyframes bar-fill { from { transform: scaleX(0); } }
-    :global(.js) .tl-dot { animation: dot-on 0.4s both; animation-delay: calc(0.6s + var(--k) * 1.2s); }
-    @keyframes dot-on { from { background: var(--color-night-3); box-shadow: 0 0 0 4px var(--color-night), inset 0 0 0 1px rgb(255 255 255 / 0.3); } }
-    :global(.js) .tl-label { animation: label-on 0.4s both; animation-delay: calc(0.6s + var(--k) * 1.2s); }
-    @keyframes label-on { from { color: var(--color-mist); } }
-  }
-</style>

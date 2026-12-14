@@ -1,0 +1,3 @@
+- 1 · brief · mode redesign v2, branche redesign/v2 depuis main ; inventaire des Manques (aucune photo : sections conçues sans)
+- 3 · unslop + awwwards.md · audit avec remplaçants, direction ardoise poussée jusqu'à l'interface, 4 gestes, plan par section ; en attente d'Issa
+- étape 5-7 · construction v2 + tours 1 et 2 · voir review.md (6,7 puis 7,1 / 10)

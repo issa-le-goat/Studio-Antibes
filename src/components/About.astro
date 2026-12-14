@@ -1,45 +1,30 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import { studio } from '../data/site';
-// Dépose ta photo dans public/images/portrait.jpg : elle remplace automatiquement le monogramme.
-const photo = fs.existsSync(path.join(process.cwd(), 'public/images/portrait.jpg'));
+const fiche = [
+  { k: 'Nom', v: studio.responsable },
+  { k: 'Métier', v: 'Développeur web, étudiant' },
+  { k: 'Ville', v: `${studio.ville} (${studio.codePostal})` },
+  { k: 'Votre contact', v: 'Moi, du devis au suivi' },
+  { k: 'Prix', v: 'Fixe, annoncé avant' },
+];
 ---
-<section id="qui" class="scroll-mt-16">
-  <div class="section grid items-center gap-14 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
-    <figure class="relative mx-auto w-full max-w-sm" data-reveal>
-      <div class="absolute -inset-3 rotate-[-3deg] rounded-[2rem] border border-ink/10 bg-raised" aria-hidden="true"></div>
-      <div class="relative overflow-hidden rounded-[1.75rem] shadow-[0_30px_60px_-25px_rgba(11,20,48,0.45)]">
-        {photo
-          ? <img src="/images/portrait.jpg" alt={`Portrait de ${studio.responsable}, fondateur de ${studio.nom}`} width="480" height="600" loading="lazy" class="aspect-[4/5] w-full object-cover" />
-          : (
-            <div class="mesh grain relative grid aspect-[4/5] w-full place-items-center" role="img" aria-label={`${studio.responsable}, fondateur de ${studio.nom}`}>
-              <span class="font-serif text-[11rem] leading-none text-white/90 italic">{studio.responsable.charAt(0)}</span>
-            </div>
-          )}
+<section id="qui" class="scroll-mt-16 bg-med pt-32 pb-10 text-white md:pt-48 md:pb-16">
+  <div class="wrap">
+    <p class="tag text-white/85">Qui je suis</p>
+    <h2 class="mt-6 max-w-[16ch] text-[clamp(2.5rem,6.4vw,6rem)] leading-[0.98]">Un développeur d’ici, pour les commerces d’ici</h2>
+    <div class="mt-12 grid items-start gap-12 md:grid-cols-[1.2fr_1fr] md:gap-20">
+      <div class="max-w-[36rem] space-y-5 text-xl leading-relaxed text-white/85">
+        <p>Je m’appelle {studio.responsable}, j’étudie le développement web et je vis à {studio.ville}. Trop de bonnes adresses du coin sont absentes de Google, ou coincées avec un site lent qui a coûté cher.</p>
+        <p>L’IA m’aide sur la partie technique. Le temps gagné, je le passe à comprendre votre métier et à soigner les finitions.</p>
       </div>
-      <figcaption class="absolute -bottom-4 left-6 rounded-full bg-night px-4 py-2 text-sm font-medium text-white shadow-lg">
-        Étudiant dev · {studio.ville}
-      </figcaption>
-    </figure>
-    <div>
-      <p class="kicker">01 / Qui je suis</p>
-      <h2 data-split class="h2-size">Un développeur d’ici, pour les commerces d’ici</h2>
-      <div class="mt-8 max-w-[38rem] space-y-4 text-lg leading-relaxed text-ink-2" data-stagger>
-        <p>
-          Je m’appelle {studio.responsable}. Je suis étudiant en développement web et je vis à {studio.ville}. J’ai appris à coder sur des projets concrets : applications, back-ends, sites vitrines. Aujourd’hui, je mets ces compétences au service des commerçants et artisans du coin.
-        </p>
-        <p>
-          Je vois trop de bonnes adresses absentes de Google, ou coincées avec un site lent qui a coûté une fortune. Un boulanger, un fleuriste ou un plombier mérite un site aussi soigné que celui d’une grande enseigne.
-        </p>
-        <p>
-          L’IA me fait gagner du temps sur la partie technique. J’en passe davantage à vous écouter, à comprendre votre métier et à soigner les finitions.
-        </p>
-      </div>
-      <dl class="mt-10 grid gap-6 border-t border-line pt-6 sm:grid-cols-3" data-stagger>
-        <div><dt class="stamp">72 h</dt><dd class="mt-1 text-ink-2">de la commande à la mise en ligne</dd></div>
-        <div><dt class="stamp">1 interlocuteur</dt><dd class="mt-1 text-ink-2">vous parlez toujours à moi</dd></div>
-        <div><dt class="stamp">Prix fixe</dt><dd class="mt-1 text-ink-2">annoncé avant de commencer</dd></div>
+      <!-- Fiche d'identité, présentée comme une étiquette à œillet -->
+      <dl class="relative rotate-[-1.5deg] rounded-[6px] bg-paper p-7 pl-12 text-ink shadow-[0_12px_28px_rgba(7,13,34,0.35)] md:p-9 md:pl-14">
+        <span class="absolute top-1/2 left-5 h-4 w-4 -translate-y-1/2 rounded-full bg-med shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" aria-hidden="true"></span>
+        {fiche.map((f) => (
+          <div class="flex justify-between gap-6 border-b border-line py-3 last:border-0">
+            <dt class="text-ink-2">{f.k}</dt><dd class="text-right font-medium">{f.v}</dd>
+          </div>
+        ))}
       </dl>
     </div>
   </div>

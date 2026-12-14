@@ -15,20 +15,21 @@ const styles = [
 ---
 <Base stickyCta={false} title={`Commander mon site – ${studio.nom}`} description="Commandez votre site internet en 5 minutes : maquette en 48 h et mise en ligne en 72 h après réception de vos contenus. Studio web à Dreux.">
   <section class="mx-auto max-w-3xl px-6 py-12 md:py-20">
-    <h1 class="text-5xl md:text-6xl">Commander mon site</h1>
-    <p class="mt-4 text-lg text-ink-2">5 minutes pour remplir le formulaire. Votre maquette arrive <span class="text-coral-ink">48 h</span> après réception de l’acompte et de vos contenus.</p>
+    <p class="tag text-ink-2">Bon de commande · <span id="bon-date">Studio Antibes, Dreux</span></p>
+    <h1 class="mt-5 text-6xl leading-[0.95] md:text-7xl">Commander mon site</h1>
+    <p class="mt-4 text-lg text-ink-2">5 minutes pour remplir ce bon. Votre maquette arrive <span class="text-coral-ink">48 h</span> après réception de l’acompte et de vos contenus.</p>
 
     <!-- Progression -->
     <ol id="progress" class="mt-10 grid grid-cols-6 gap-2" aria-label="Étapes du formulaire">
       {etapes.map((e, i) => (
         <li class="step-pill" data-i={i}>
           <span class="block h-1 rounded-full bg-ink/10 transition-colors duration-300"></span>
-          <span class="mt-2 hidden text-xs text-ink-3 sm:block">{i + 1}. {e}</span>
+          <span class="mt-2 hidden text-sm text-ink-3 sm:block">{i + 1}. {e}</span>
         </li>
       ))}
     </ol>
 
-    <form id="commande" class="mt-8 rounded-2xl border border-line bg-card p-6 md:p-10" novalidate>
+    <form id="commande" class="mt-8 rounded-[6px] border border-ink/15 border-t-4 border-t-med bg-card p-6 shadow-[0_12px_28px_-18px_rgba(30,26,21,0.35)] md:p-10" novalidate>
       <!-- Anti-spam : champ invisible que seuls les robots remplissent -->
       <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
         <label>Ne pas remplir <input type="text" name="site_web_entreprise" tabindex="-1" autocomplete="off" /></label>
