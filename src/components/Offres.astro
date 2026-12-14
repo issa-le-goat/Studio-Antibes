@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+import { offres, suivis } from '../data/offres';
+---
+<section id="offres" class="theme-dark grain scroll-mt-16 overflow-hidden">
+  <div class="section">
+    <div class="max-w-3xl">
+      <p class="kicker">02 / Offres et tarifs</p>
+      <h2 data-split class="h2-size">Des prix clairs, annoncés d’avance</h2>
+      <p class="mt-5 text-lg text-mist" data-reveal>Paiement en deux fois : 30 % au lancement, le solde à la mise en ligne. Prix nets, TVA non applicable (micro-entreprise). Le nom de domaine, environ 10 à 15 € par an, reste à votre nom et à votre charge.</p>
+    </div>
+    <div class="mt-16 grid items-center gap-5 md:grid-cols-3 md:gap-4" data-stagger>
+      {offres.map((o) => o.populaire ? (
+        <div class="glow-border relative z-10 rounded-[26px] md:scale-[1.06]">
+          <article data-glare class="flex h-full flex-col rounded-[25px] bg-night-3 p-7 md:p-9">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-xl">{o.nom}</h3>
+              <p class="rounded-full bg-coral px-3 py-1 text-xs font-semibold text-night">Recommandé</p>
+            </div>
+            <p class="mt-2 text-mist">{o.accroche}</p>
+            <p class="tnum mt-7 font-serif text-6xl">{o.prix}</p>
+            <ul class="mt-7 flex-1 space-y-3 border-t border-white/10 pt-7">
+              {o.inclus.map((x) => <li class="flex gap-3"><Icon name="check" class="mt-0.5 text-coral" /><span>{x}</span></li>)}
+            </ul>
+            <a href={`/commander?formule=${o.id}`} class="btn-primary mt-9" data-magnetic>Choisir {o.nom} <Icon name="arrow" class="arrow" /></a>
+          </article>
+        </div>
+      ) : (
+        <article data-glare class="glass flex h-full flex-col rounded-3xl p-7 md:p-8">
+          <h3 class="text-xl">{o.nom}</h3>
+          <p class="mt-2 text-mist">{o.accroche}</p>
+          <p class="tnum mt-7 font-serif text-5xl">{o.prix}</p>
+          <ul class="mt-7 flex-1 space-y-3 border-t border-white/10 pt-7">
+            {o.inclus.map((x) => <li class="flex gap-3 text-white/85"><Icon name="check" class="mt-0.5 text-sky" /><span>{x}</span></li>)}
+          </ul>
+          <a href={`/commander?formule=${o.id}`} class="btn-ghost mt-9">Choisir {o.nom} <Icon name="arrow" class="arrow" /></a>
+        </article>
+      ))}
+    </div>
+    <div class="mt-14" data-reveal>
+      <h3 class="text-xl">Après la mise en ligne <span class="ml-2 text-base font-normal text-mist">Sans engagement, hébergement compris</span></h3>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {suivis.map((s) => (
+          <div class="glass flex flex-col justify-between gap-5 rounded-3xl p-7 sm:flex-row sm:items-center">
+            <p><span class="font-medium">{s.nom}</span> <span class="tnum text-mist">· {s.prix}</span><br /><span class="text-mist">{s.detail}</span></p>
+            <a href={`/commander?suivi=${s.id}`} class="btn-ghost shrink-0">Choisir</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

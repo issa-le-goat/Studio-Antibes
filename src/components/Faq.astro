@@ -1,0 +1,31 @@
+---
+import { faq } from '../data/faq';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+};
+---
+<section id="faq" class="section scroll-mt-16">
+  <div class="grid gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+    <div>
+      <p class="kicker">05 / Questions</p>
+      <h2 data-split class="h2-size">Questions fréquentes</h2>
+      <p class="mt-5 text-lg text-ink-2" data-reveal>Une autre question ? Écrivez-moi, je réponds dans la journée.</p>
+    </div>
+    <div class="border-t border-ink/15" data-stagger>
+      {faq.map((f) => (
+        <details class="acc group border-b border-ink/15">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium transition-colors hover:text-med [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 transition-[background-color,border-color,transform] duration-300 group-open:rotate-45 group-open:border-coral group-open:bg-coral" aria-hidden="true">
+              <span class="absolute h-px w-3.5 bg-current"></span><span class="absolute h-3.5 w-px bg-current"></span>
+            </span>
+          </summary>
+          <p class="max-w-2xl pb-6 leading-relaxed text-ink-2">{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+</section>

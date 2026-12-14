@@ -1,0 +1,102 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Icon from './Icon.astro';
+import { realisations } from '../data/realisations';
+
+const r = realisations[0];
+const existe = r?.fichierDemo ? fs.existsSync(path.join(process.cwd(), 'public', r.fichierDemo)) : false;
+const href = r?.lien ?? (existe ? `/${r.fichierDemo}` : undefined);
+const p = r.apercu.palette;
+const bouquets = [
+  { nom: 'Champêtre', prix: '25 €', a: '#e9a3b4', b: '#f3d27a' },
+  { nom: 'Pivoines', prix: '39 €', a: '#d9667f', b: '#f6c5cf' },
+  { nom: 'Blanc pur', prix: '32 €', a: '#f2ece4', b: '#b9c9a8' },
+  { nom: 'Sauvage', prix: '29 €', a: '#c4865a', b: '#8c2f4a' },
+];
+---
+<section id="realisations" class="section scroll-mt-16">
+  <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <div>
+      <p class="kicker">03 / Réalisations</p>
+      <h2 data-split class="h2-size">Ce que je construis</h2>
+    </div>
+    <p class="max-w-md text-lg text-ink-2" data-reveal>Chaque site est pensé pour le métier du client : appel en un clic, horaires visibles, prix lisibles.</p>
+  </div>
+
+  <div class="mt-14 grid gap-5 lg:grid-cols-[1.75fr_1fr]" data-stagger>
+    <!-- Démo fleuriste : la page défile dans le cadre au survol -->
+    <article data-autoscroll-host class="group rounded-[28px] border border-line bg-card p-3 shadow-[0_30px_60px_-30px_rgba(11,20,48,0.35)] md:p-4">
+      <div class="overflow-hidden rounded-[20px] border border-line">
+        <div class="flex items-center gap-2 border-b border-line bg-card px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#28c840]"></span>
+          <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 font-mono text-[11px] text-ink-3">{r.apercu.domaine}</span>
+        </div>
+        <div data-autoscroll data-lenis-prevent tabindex="0" aria-label="Aperçu défilant de la démo fleuriste" class="h-[420px] overflow-y-auto [scrollbar-width:none] md:h-[520px] [&::-webkit-scrollbar]:hidden" style={`background:${p.fond};color:${p.texte}`}>
+          <div class="flex items-center justify-between px-6 py-4 text-xs">
+            <span class="font-serif text-xl" style={`color:${p.marque}`}>{r.apercu.nom}</span>
+            <span class="hidden gap-5 opacity-70 sm:flex"><span>Bouquets</span><span>Mariages</span><span>Atelier</span><span>Contact</span></span>
+            <span class="rounded-full px-3 py-1.5 font-medium text-white" style={`background:${p.marque}`}>{r.apercu.cta}</span>
+          </div>
+          <div class="grid items-center gap-6 px-6 pt-6 pb-10 sm:grid-cols-2">
+            <div>
+              <p class="text-xs tracking-wide uppercase opacity-60">Fleuriste · Dreux</p>
+              <p class="mt-2 font-serif text-4xl leading-[1.02] md:text-5xl">{r.apercu.accroche}</p>
+              <p class="mt-4 text-sm opacity-75">Fleurs de producteurs de la région, bouquets sur mesure et livraison dans le Drouais.</p>
+              <span class="mt-5 inline-block rounded-full px-4 py-2 text-sm font-medium text-white" style={`background:${p.marque}`}>Voir les bouquets</span>
+            </div>
+            <div class="aspect-[4/5] rounded-[28px]" style="background:radial-gradient(60% 50% at 35% 35%, #f6c5cf, transparent 70%), radial-gradient(50% 45% at 70% 60%, #d9667f, transparent 70%), radial-gradient(40% 35% at 40% 80%, #b9c9a8, transparent 70%), #f1dfe1"></div>
+          </div>
+          <div class="px-6 py-10" style={`background:${p.doux}`}>
+            <p class="font-serif text-3xl">Bouquets du moment</p>
+            <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {bouquets.map((b) => (
+                <div>
+                  <div class="aspect-square rounded-2xl" style={`background:radial-gradient(55% 55% at 40% 40%, ${b.a}, transparent 72%), radial-gradient(50% 50% at 65% 65%, ${b.b}, transparent 72%), #fff7f8`}></div>
+                  <p class="mt-2 flex justify-between text-sm"><span>{b.nom}</span><span class="tnum font-medium">{b.prix}</span></p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="grid gap-8 px-6 py-10 sm:grid-cols-2">
+            <div>
+              <p class="font-serif text-3xl">L’atelier</p>
+              <p class="mt-3 text-sm leading-relaxed opacity-80">Chaque matin, les fleurs arrivent de producteurs de la région. Elles sont triées, puis composées à la main selon la saison.</p>
+            </div>
+            <div class="rounded-2xl bg-white/70 p-5 text-sm">
+              <p class="font-medium">Horaires</p>
+              <ul class="mt-2 space-y-1.5 opacity-80">
+                <li class="flex justify-between"><span>Mardi – samedi</span><span class="tnum">9 h – 19 h</span></li>
+                <li class="flex justify-between"><span>Dimanche</span><span class="tnum">9 h – 13 h</span></li>
+                <li class="flex justify-between"><span>Lundi</span><span>Fermé</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-6 pt-4 pb-10 text-center">
+            <p class="font-serif text-3xl">Un bouquet pour ce soir ?</p>
+            <span class="mt-4 inline-block rounded-full px-5 py-2.5 text-sm font-medium text-white" style={`background:${p.marque}`}>Appeler la boutique</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-end justify-between gap-4 px-3 pt-5 pb-2">
+        <div>
+          <h3 class="text-xl">{r.titre} <span class="ml-2 text-sm font-normal text-ink-3">{r.type}</span></h3>
+          <p class="mt-1 text-ink-2">{r.description}</p>
+        </div>
+        {href
+          ? <a href={href} target="_blank" rel="noopener" class="link-arrow inline-flex items-center gap-2 font-medium text-med">Voir la démo <Icon name="arrow" class="arrow" /></a>
+          : <p class="text-sm text-ink-3">Survolez pour faire défiler</p>}
+      </div>
+    </article>
+
+    <!-- Une seule carte d'appel -->
+    <a href="/commander" data-glare class="theme-dark mesh grain group flex flex-col justify-between overflow-hidden rounded-[28px] p-8 md:p-10">
+      <p class="kicker">Prochain projet</p>
+      <div>
+        <p class="font-serif text-5xl leading-[1] md:text-6xl">Votre commerce, le prochain&nbsp;?</p>
+        <p class="mt-5 text-mist">Maquette en 48 h, mise en ligne en 72 h, à compter de la réception de vos contenus.</p>
+        <span class="btn-primary mt-8">Commander mon site <Icon name="arrow" class="arrow" /></span>
+      </div>
+    </a>
+  </div>
+</section>

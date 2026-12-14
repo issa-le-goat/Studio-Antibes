@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { studio } from '../data/site';
+---
+<section id="contact" class="theme-dark cta-bg grain relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-6 py-28 text-center md:py-40">
+    <p class="kicker">Prochaine étape</p>
+    <h2 data-split class="mx-auto max-w-5xl text-[clamp(3rem,8.5vw,7rem)] leading-[0.95]">Prêt à être trouvé sur <em class="text-coral">Google</em>&nbsp;?</h2>
+    <p class="mx-auto mt-7 max-w-xl text-lg text-mist md:text-xl" data-reveal>Commandez maintenant : maquette 48 h après réception de vos contenus.</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal>
+      <a href="/commander" class="btn-primary h-14 px-8 text-lg" data-magnetic>Commander mon site <Icon name="arrow" class="arrow" /></a>
+      {studio.telephone
+        ? <a href={`tel:${studio.telephone.replace(/\s/g, '')}`} class="btn-ghost h-14 px-7"><Icon name="phone" /> {studio.telephone}</a>
+        : <a href={`mailto:${studio.email}`} class="btn-ghost h-14 px-7">Écrire un e-mail</a>}
+    </div>
+  </div>
+</section>

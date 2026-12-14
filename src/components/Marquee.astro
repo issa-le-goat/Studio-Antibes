@@ -1,0 +1,14 @@
+---
+const metiers = ['Boulangerie', 'Fleuriste', 'Coiffeur', 'Plombier', 'Restaurant', 'Garage'];
+const Groupe = metiers.flatMap((m) => [m, '·']);
+---
+<section class="marquee overflow-hidden border-y border-night/10 bg-coral py-5 text-night md:py-7" aria-label="Métiers accompagnés">
+  <div class="marquee-track flex w-max gap-8 font-serif text-4xl whitespace-nowrap md:text-6xl">
+    <div class="flex shrink-0 items-center gap-8">
+      {Groupe.map((m) => m === '·' ? <span aria-hidden="true" class="h-2.5 w-2.5 rounded-full bg-night/35"></span> : <span>{m}</span>)}
+    </div>
+    <div class="flex shrink-0 items-center gap-8" aria-hidden="true">
+      {Groupe.map((m) => m === '·' ? <span class="h-2.5 w-2.5 rounded-full bg-night/35"></span> : <span>{m}</span>)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { studio } from '../data/site';
+const etapes = [
+  { quand: 'J+0', titre: 'Top départ', texte: 'Je vous appelle pour valider. Le délai démarre à réception de l’acompte et de vos contenus' },
+  { quand: 'J+2', titre: 'Maquette', texte: 'Vous recevez le lien de votre futur site' },
+  { quand: 'J+3', titre: 'Mise en ligne', texte: 'Votre site est en ligne et déclaré à Google (Premium : sous 7 jours)' },
+];
+---
+<Base stickyCta={false} title={`Commande reçue – ${studio.nom}`} noindex>
+  <section class="mx-auto max-w-3xl px-6 py-20 md:py-28">
+    <span class="rise grid h-12 w-12 place-items-center rounded-full bg-med text-white"><Icon name="check" size={22} /></span>
+    <h1 class="rise mt-8 text-5xl md:text-6xl" style="--d:60ms">Commande reçue</h1>
+    <p class="rise mt-4 max-w-xl text-lg leading-relaxed text-ink-2" style="--d:120ms">
+      Merci. Votre commande <span id="ref" class="tnum font-mono text-base text-ink"></span> est bien arrivée. Je vous appelle dans la journée pour valider le devis. Dès réception de l’acompte et de vos contenus, votre maquette arrive sous 48 h.
+    </p>
+    <p class="mt-2 text-ink-3" id="mail-info">Un e-mail récapitulatif vient de vous être envoyé. Pensez à regarder dans les indésirables.</p>
+    <ol class="mt-12 grid gap-8 sm:grid-cols-3">
+      {etapes.map((e) => (
+        <li class="border-t border-ink/20 pt-4">
+          <p class="stamp">{e.quand}</p>
+          <p class="mt-2 font-medium">{e.titre}</p>
+          <p class="mt-1 text-sm text-ink-2">{e.texte}</p>
+        </li>
+      ))}
+    </ol>
+    <a href="/" class="btn-secondary mt-12">Retour à l’accueil</a>
+  </section>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const ref = p.get('ref');
+    if (ref) document.getElementById('ref')!.textContent = `n° ${ref}`;
+    if (p.get('mail') !== '1') document.getElementById('mail-info')!.hidden = true;
+  </script>
+</Base>

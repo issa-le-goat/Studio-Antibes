@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { studio } from '../data/site';
+---
+<Base title={`Mentions légales – ${studio.nom}`} description="Mentions légales du site Studio Antibes.">
+  <article class="section prose-legal max-w-3xl">
+    <h1>Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <p>
+      {studio.nom}, entreprise individuelle (micro-entreprise) de {studio.responsable}<br />
+      Adresse : {studio.ville} ({studio.codePostal}), France<br />
+      SIRET : {studio.siret}<br />
+      E-mail : <a href={`mailto:${studio.email}`}>{studio.email}</a><br />
+      Directeur de la publication : {studio.responsable}
+    </p>
+    <p>TVA non applicable, article 293 B du CGI.</p>
+    <h2>Hébergement</h2>
+    <p>{studio.hebergeur}. Site : netlify.com.</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, visuels et le code de ce site appartiennent à {studio.nom}, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+    <h2>Données personnelles</h2>
+    <p>Voir la page <a href="/confidentialite">Confidentialité et RGPD</a>.</p>
+  </article>
+</Base>

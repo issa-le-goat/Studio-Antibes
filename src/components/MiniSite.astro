@@ -1,0 +1,44 @@
+---
+// Maquette d'un site client, dessinée en HTML (le « moment » des pages).
+interface Props {
+  domaine: string;
+  nom: string;
+  metier: string;
+  accroche: string;
+  cta: string;
+  palette: { fond: string; marque: string; texte: string; doux: string };
+  lignes: { label: string; valeur: string }[];
+  horaires: string;
+  compact?: boolean;
+}
+const { domaine, nom, metier, accroche, cta, palette: p, lignes, horaires, compact = false } = Astro.props;
+---
+<div class="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_8px_24px_rgba(31,27,22,0.08)]" aria-hidden="true">
+  <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+    <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
+    <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 font-mono text-[11px] text-ink-3">{domaine}</span>
+  </div>
+  <div style={`background:${p.fond};color:${p.texte}`} class={compact ? 'p-5' : 'p-6 md:p-8'}>
+    <div class="flex items-center justify-between text-[11px]">
+      <span class="font-serif text-base" style={`color:${p.marque}`}>{nom}</span>
+      <span class="rounded-md px-2 py-1 font-medium text-white" style={`background:${p.marque}`}>{cta}</span>
+    </div>
+    <p class="mt-5 text-[11px] opacity-70">{metier}</p>
+    <p class:list={['mt-1 font-serif leading-[1.05]', compact ? 'text-2xl' : 'text-3xl md:text-4xl']}>{accroche}</p>
+    <div class:list={["mt-5 grid gap-3", compact ? "grid-cols-1" : "sm:grid-cols-[1.3fr_1fr]"]}>
+      <ul class="rounded-lg p-3 text-[12px]" style={`background:${p.doux}`}>
+        {lignes.map((l) => (
+          <li class="flex justify-between border-b border-black/5 py-1.5 last:border-0"><span>{l.label}</span><span class="tnum font-medium">{l.valeur}</span></li>
+        ))}
+      </ul>
+      {!compact && (
+        <div class="rounded-lg p-3 text-[12px]" style={`background:${p.doux}`}>
+          <p class="font-medium">Horaires</p>
+          <p class="mt-1 opacity-75">{horaires}</p>
+          <p class="mt-3 font-medium">Nous trouver</p>
+          <p class="mt-1 opacity-75">Centre-ville de Dreux</p>
+        </div>
+      )}
+    </div>
+  </div>
+</div>

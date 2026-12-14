@@ -1,0 +1,291 @@
+---
+import Base from '../layouts/Base.astro';
+import { offres, suivis } from '../data/offres';
+import { studio } from '../data/site';
+
+const etapes = ['Vous', 'Formule', 'Activité', 'Style', 'Contenus', 'Envoi'];
+const styles = [
+  { id: 'moderne', label: 'Moderne', detail: 'Lignes nettes, grands visuels' },
+  { id: 'chaleureux', label: 'Chaleureux', detail: 'Tons doux, ambiance accueillante' },
+  { id: 'elegant', label: 'Élégant', detail: 'Sobre, typographie raffinée' },
+  { id: 'minimaliste', label: 'Minimaliste', detail: 'L’essentiel, beaucoup d’espace' },
+  { id: 'colore', label: 'Coloré', detail: 'Couleurs franches, énergique' },
+  { id: 'artisanal', label: 'Artisanal', detail: 'Matières, savoir-faire, authentique' },
+];
+---
+<Base stickyCta={false} title={`Commander mon site – ${studio.nom}`} description="Commandez votre site internet en 5 minutes : maquette en 48 h et mise en ligne en 72 h après réception de vos contenus. Studio web à Dreux.">
+  <section class="mx-auto max-w-3xl px-6 py-12 md:py-20">
+    <h1 class="text-5xl md:text-6xl">Commander mon site</h1>
+    <p class="mt-4 text-lg text-ink-2">5 minutes pour remplir le formulaire. Votre maquette arrive <span class="text-coral-ink">48 h</span> après réception de l’acompte et de vos contenus.</p>
+
+    <!-- Progression -->
+    <ol id="progress" class="mt-10 grid grid-cols-6 gap-2" aria-label="Étapes du formulaire">
+      {etapes.map((e, i) => (
+        <li class="step-pill" data-i={i}>
+          <span class="block h-1 rounded-full bg-ink/10 transition-colors duration-300"></span>
+          <span class="mt-2 hidden text-xs text-ink-3 sm:block">{i + 1}. {e}</span>
+        </li>
+      ))}
+    </ol>
+
+    <form id="commande" class="mt-8 rounded-2xl border border-line bg-card p-6 md:p-10" novalidate>
+      <!-- Anti-spam : champ invisible que seuls les robots remplissent -->
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+        <label>Ne pas remplir <input type="text" name="site_web_entreprise" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <input type="hidden" name="t" id="t" />
+
+      <!-- 1. Vous -->
+      <fieldset class="step space-y-5" data-step="0">
+        <legend class="mb-6 font-serif text-3xl">Faisons connaissance</legend>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="field"><span>Votre nom *</span><input class="input" name="nom" required autocomplete="name" maxlength="100" placeholder="Marie Dupont" /></label>
+          <label class="field"><span>Nom du commerce *</span><input class="input" name="commerce" required autocomplete="organization" maxlength="100" placeholder="Boulangerie du Centre" /></label>
+          <label class="field"><span>Téléphone *</span><input class="input" name="telephone" type="tel" required autocomplete="tel" pattern="[0-9 +().\-]{10,20}" placeholder="06 12 34 56 78" /></label>
+          <label class="field"><span>E-mail *</span><input class="input" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="marie@exemple.fr" /></label>
+        </div>
+      </fieldset>
+
+      <!-- 2. Formule -->
+      <fieldset class="step hidden space-y-5" data-step="1">
+        <legend class="mb-6 font-serif text-3xl">Quelle formule ?</legend>
+        <div class="grid gap-3 sm:grid-cols-3">
+          {offres.map((o) => (
+            <label class="choice">
+              <input type="radio" name="formule" value={o.id} required checked={o.populaire} />
+              <span class="font-medium">{o.nom}</span>
+              <span class="tnum mt-1 text-2xl font-medium">{o.prix}</span>
+              <span class="mt-2 text-sm text-ink-2">{o.accroche}</span>
+            </label>
+          ))}
+        </div>
+        <div>
+          <p class="mb-2 text-sm font-medium">Suivi après la mise en ligne (sans engagement)</p>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <label class="choice">
+              <input type="radio" name="suivi" value="aucun" checked />
+              <span class="font-medium">Pas de suivi</span>
+              <span class="mt-1 text-sm text-ink-2">Le site est hébergé sur votre propre compte</span>
+            </label>
+            {suivis.map((s) => (
+              <label class="choice">
+                <input type="radio" name="suivi" value={s.id} />
+                <span class="font-medium">{s.nom}</span>
+                <span class="tnum text-ink-2">{s.prix}</span>
+                <span class="mt-1 text-sm text-ink-2">{s.detail}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <p class="text-sm text-ink-3"><a href="/#offres" target="_blank" class="underline">Comparer les formules en détail</a></p>
+      </fieldset>
+
+      <!-- 3. Activité -->
+      <fieldset class="step hidden space-y-5" data-step="2">
+        <legend class="mb-6 font-serif text-3xl">Votre activité</legend>
+        <label class="field"><span>Votre métier *</span><input class="input" name="activite" required maxlength="120" placeholder="Boulangerie-pâtisserie artisanale" list="metiers" /></label>
+        <datalist id="metiers"><option>Boulangerie</option><option>Fleuriste</option><option>Salon de coiffure</option><option>Restaurant</option><option>Garage automobile</option><option>Plombier</option><option>Électricien</option><option>Institut de beauté</option></datalist>
+        <label class="field"><span>Décrivez votre commerce en quelques phrases *</span><textarea class="input min-h-28" name="description" required maxlength="3000" placeholder="Depuis 2010, nous préparons chaque matin nos pains au levain…"></textarea></label>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="field"><span>Adresse</span><input class="input" name="adresse" autocomplete="street-address" maxlength="200" placeholder="12 rue Parisis, 28100 Dreux" /></label>
+          <label class="field"><span>Horaires</span><input class="input" name="horaires" maxlength="300" placeholder="Mar–Sam 7h–19h30, Dim 7h–13h" /></label>
+        </div>
+      </fieldset>
+
+      <!-- 4. Style -->
+      <fieldset class="step hidden space-y-6" data-step="3">
+        <legend class="mb-6 font-serif text-3xl">Votre style</legend>
+        <div>
+          <p class="mb-2 text-sm font-medium">L’ambiance recherchée *</p>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {styles.map((s) => (
+              <label class="choice">
+                <input type="radio" name="style" value={s.label} required />
+                <span class="font-medium">{s.label}</span>
+                <span class="mt-1 text-sm text-ink-2">{s.detail}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div>
+          <p class="mb-2 text-sm font-medium">Vos couleurs</p>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-sm">Principale <input type="color" name="couleur1" value="#0b3d91" class="h-10 w-12 cursor-pointer rounded-lg border border-ink/15 bg-white p-1" /></label>
+            <label class="flex items-center gap-2 text-sm">Secondaire <input type="color" name="couleur2" value="#ff6b4a" class="h-10 w-12 cursor-pointer rounded-lg border border-ink/15 bg-white p-1" /></label>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="couleurs_libres" value="oui" class="h-5 w-5 accent-med" /> Je n’ai pas d’idée, je vous laisse proposer</label>
+          </div>
+        </div>
+        <label class="field"><span>Des sites que vous aimez (liens, un par ligne)</span><textarea class="input min-h-24" name="sites_aimes" maxlength="2000" placeholder="https://…&#10;Ce qui vous plaît dans ces sites"></textarea></label>
+      </fieldset>
+
+      <!-- 5. Contenus -->
+      <fieldset class="step hidden space-y-6" data-step="4">
+        <legend class="mb-6 font-serif text-3xl">Textes et images</legend>
+        <label class="field"><span>Vos textes (services, prix, histoire…)</span><textarea class="input min-h-36" name="textes" maxlength="8000" placeholder="Collez ici ce que vous voulez voir sur le site. Pas de texte ? Je le rédige avec vous."></textarea></label>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="drop">
+            <span class="font-medium">Logo</span>
+            <span class="text-sm text-ink-3">PNG, JPG, SVG ou WebP</span>
+            <input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+            <span class="file-list text-sm"></span>
+          </label>
+          <label class="drop">
+            <span class="font-medium">Photos (8 maximum)</span>
+            <span class="text-sm text-ink-3">Elles sont compressées automatiquement</span>
+            <input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/heic" multiple />
+            <span class="file-list text-sm"></span>
+          </label>
+        </div>
+        <p id="size-info" class="text-sm text-ink-3" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- 6. Envoi -->
+      <fieldset class="step hidden space-y-5" data-step="5">
+        <legend class="mb-6 font-serif text-3xl">Dernière étape</legend>
+        <label class="field">
+          <span>Délai souhaité *</span>
+          <select class="input" name="delai" required>
+            <option value="Au plus vite (72 h)">Au plus vite (72 h)</option>
+            <option value="Dans les 2 semaines">Dans les 2 semaines</option>
+            <option value="Dans le mois">Dans le mois</option>
+            <option value="Pas pressé">Pas pressé</option>
+          </select>
+        </label>
+        <label class="field"><span>Autre chose à ajouter ?</span><textarea class="input min-h-24" name="remarques" maxlength="3000" placeholder="Nom de domaine déjà acheté, réseaux sociaux, contraintes…"></textarea></label>
+        <label class="flex gap-3 rounded-xl border border-line bg-paper p-4 text-sm text-ink-2">
+          <input type="checkbox" name="rgpd" value="oui" required class="mt-0.5 h-5 w-5 shrink-0 accent-med" />
+          <span>J’accepte que {studio.nom} utilise ces informations pour traiter ma commande et me recontacter. Mes données ne sont ni revendues ni utilisées pour de la publicité. <a href="/confidentialite" target="_blank" class="underline">En savoir plus</a> *</span>
+        </label>
+        <p class="text-sm text-ink-3">Envoyer ce formulaire ne vous engage à rien : je vous rappelle pour valider le devis avant tout paiement.</p>
+      </fieldset>
+
+      <p id="erreur" class="mt-6 hidden rounded-[10px] border border-red-600/20 bg-red-50 p-4 text-sm text-red-700" role="alert"></p>
+
+      <div class="mt-8 flex items-center justify-between gap-3 border-t border-line pt-6">
+        <button type="button" id="prev" class="btn invisible text-ink-2 hover:bg-raised">Retour</button>
+        <button type="button" id="next" class="btn-primary">Continuer</button>
+        <button type="submit" id="submit" class="btn-primary hidden">
+          <span class="label">Envoyer ma commande</span>
+          <svg class="spin hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity=".25"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4"/></svg>
+        </button>
+      </div>
+    </form>
+  </section>
+</Base>
+
+<style>
+  @reference '../styles/global.css';
+  .drop { @apply relative flex cursor-pointer flex-col gap-1 rounded-xl border border-dashed border-ink/25 bg-white p-5 transition-colors duration-150 hover:border-med focus-within:border-med; }
+  .drop input { @apply mt-3 text-sm text-ink-2 file:mr-3 file:h-9 file:rounded-lg file:border file:border-line file:bg-raised file:px-3 file:font-medium file:text-ink; }
+  .choice:has(:checked) .check-box { @apply border-med bg-med; }
+  .choice:has(:checked) .check-box::after { content: '✓'; color: white; font-size: .8rem; }
+  .step-pill.done span:first-child, .step-pill.current span:first-child { @apply bg-med; }
+  .step-pill.current span:last-child { @apply text-ink; }
+  .step:not(.hidden) { animation: slide .3s var(--ease-out) both; }
+  @keyframes slide { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .step:not(.hidden) { animation: none; } }
+</style>
+
+<script>
+  import { prepareFiles, LIMITS } from '../scripts/files';
+
+  const form = document.getElementById('commande') as HTMLFormElement;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('.step')];
+  const pills = [...document.querySelectorAll<HTMLLIElement>('.step-pill')];
+  const prev = document.getElementById('prev')!;
+  const next = document.getElementById('next')!;
+  const submit = document.getElementById('submit') as HTMLButtonElement;
+  const erreur = document.getElementById('erreur')!;
+  const sizeInfo = document.getElementById('size-info')!;
+  (document.getElementById('t') as HTMLInputElement).value = String(Date.now());
+  let current = 0;
+
+  // Formule présélectionnée depuis la grille tarifaire (?formule=vitrine)
+  const params = new URLSearchParams(location.search);
+  for (const name of ['formule', 'suivi']) {
+    const v = params.get(name);
+    if (v) form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(v)}"]`)?.click();
+  }
+
+  function show(i: number, focus = true) {
+    steps.forEach((s, j) => s.classList.toggle('hidden', j !== i));
+    pills.forEach((p, j) => { p.classList.toggle('done', j < i); p.classList.toggle('current', j === i); });
+    prev.classList.toggle('invisible', i === 0);
+    next.classList.toggle('hidden', i === steps.length - 1);
+    submit.classList.toggle('hidden', i !== steps.length - 1);
+    current = i;
+    hideError();
+    if (!focus) return;
+    form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    steps[i].querySelector<HTMLElement>('input:not([type=hidden]):not([type=radio]),textarea,select')?.focus({ preventScroll: true });
+  }
+
+  function validStep(i: number) {
+    const fields = [...steps[i].querySelectorAll<HTMLInputElement>('input,textarea,select')];
+    for (const f of fields) if (!f.checkValidity()) { f.reportValidity(); return false; }
+    return true;
+  }
+
+  function showError(msg: string) { erreur.textContent = msg; erreur.classList.remove('hidden'); }
+  function hideError() { erreur.classList.add('hidden'); }
+
+  next.addEventListener('click', () => { if (validStep(current)) show(current + 1); });
+  prev.addEventListener('click', () => show(current - 1));
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && current < steps.length - 1) {
+      e.preventDefault(); next.click();
+    }
+  });
+
+  // Aperçu des fichiers choisis et contrôle de taille
+  let prepared: { logo: File[]; photos: File[] } = { logo: [], photos: [] };
+  for (const input of form.querySelectorAll<HTMLInputElement>('input[type=file]')) {
+    input.addEventListener('change', async () => {
+      const list = input.parentElement!.querySelector('.file-list')!;
+      hideError();
+      try {
+        list.textContent = 'Préparation…';
+        const files = await prepareFiles([...(input.files ?? [])], input.name === 'logo' ? 1 : LIMITS.maxPhotos, input.name === 'logo');
+        prepared[input.name as 'logo' | 'photos'] = files;
+        list.textContent = files.map((f) => `✓ ${f.name}`).join('  ');
+      } catch (err) {
+        prepared[input.name as 'logo' | 'photos'] = [];
+        input.value = '';
+        list.textContent = '';
+        showError((err as Error).message);
+      }
+      const total = [...prepared.logo, ...prepared.photos].reduce((n, f) => n + f.size, 0);
+      sizeInfo.textContent = total ? `Taille totale : ${(total / 1024 / 1024).toFixed(1)} Mo sur ${LIMITS.totalMB} Mo autorisés` : '';
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    for (let i = 0; i < steps.length; i++) if (!validStep(i)) { if (i !== current) { show(i); validStep(i); } return; }
+
+    const total = [...prepared.logo, ...prepared.photos].reduce((n, f) => n + f.size, 0);
+    if (total > LIMITS.totalMB * 1024 * 1024) return showError(`Les fichiers dépassent ${LIMITS.totalMB} Mo. Retirez quelques photos : vous pourrez me les envoyer ensuite.`);
+
+    const data = new FormData(form);
+    data.delete('logo'); data.delete('photos');
+    prepared.logo.forEach((f) => data.append('logo', f, f.name));
+    prepared.photos.forEach((f) => data.append('photos', f, f.name));
+
+    submit.disabled = true;
+    submit.querySelector('.label')!.textContent = 'Envoi en cours…';
+    submit.querySelector('.spin')!.classList.remove('hidden');
+    try {
+      const res = await fetch('/api/commande', { method: 'POST', body: data });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Le serveur n’a pas répondu.');
+      location.href = `/merci?ref=${encodeURIComponent(json.ref)}&mail=${json.mail ? 1 : 0}`;
+    } catch (err) {
+      showError(`L’envoi a échoué : ${(err as Error).message} Réessayez, ou écrivez-moi directement par e-mail.`);
+      submit.disabled = false;
+      submit.querySelector('.label')!.textContent = 'Envoyer ma commande';
+      submit.querySelector('.spin')!.classList.add('hidden');
+    }
+  });
+
+  show(0, false);
+</script>

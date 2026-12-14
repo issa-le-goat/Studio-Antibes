@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { studio } from '../data/site';
+---
+<Base title={`Confidentialité et RGPD – ${studio.nom}`} description="Politique de confidentialité et traitement des données personnelles de Studio Antibes.">
+  <article class="section prose-legal max-w-3xl">
+    <h1>Confidentialité et RGPD</h1>
+    <p>Dernière mise à jour : décembre 2026.</p>
+    <h2>Responsable du traitement</h2>
+    <p>{studio.responsable}, {studio.nom}, {studio.ville}. SIRET : {studio.siret}. Contact : <a href={`mailto:${studio.email}`}>{studio.email}</a>.</p>
+    <h2>Données collectées</h2>
+    <p>Par le formulaire de commande uniquement : nom, nom du commerce, téléphone, e-mail, informations sur votre activité, préférences de style, textes et fichiers (logo, photos) que vous choisissez d’envoyer.</p>
+    <h2>Finalité et base légale</h2>
+    <ul>
+      <li>Traiter votre commande et réaliser votre site : exécution de mesures précontractuelles et du contrat (art. 6.1.b du RGPD).</li>
+      <li>Vous envoyer un e-mail de confirmation et vous recontacter au sujet de votre commande.</li>
+    </ul>
+    <p>Aucune donnée n’est vendue, ni utilisée à des fins publicitaires.</p>
+    <h2>Destinataires et sous-traitants</h2>
+    <ul>
+      <li>Netlify (hébergement du site et traitement du formulaire), États-Unis.</li>
+      <li>GitHub (stockage privé des commandes et des fichiers), États-Unis.</li>
+      <li>Le cas échéant, Resend (envoi de l’e-mail de confirmation).</li>
+    </ul>
+    <p>Ces transferts hors de l’Union européenne sont encadrés par le Data Privacy Framework UE–États-Unis et par les clauses contractuelles types de la Commission européenne.</p>
+    <h2>Durée de conservation</h2>
+    <p>Les données des prospects sans suite sont supprimées 3 ans après le dernier contact. Celles des clients sont conservées pendant la relation commerciale, puis le temps des obligations légales (10 ans pour les pièces comptables).</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez accéder à vos données, les rectifier, les effacer, en limiter le traitement, vous y opposer et demander leur portabilité. Écrivez à <a href={`mailto:${studio.email}`}>{studio.email}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <h2>Cookies</h2>
+    <p>Ce site n’utilise ni cookie publicitaire ni traceur de mesure d’audience. Aucun bandeau de consentement n’est donc nécessaire.</p>
+  </article>
+</Base>

@@ -1,0 +1,25 @@
+---
+const etapes = [
+  { n: '01', quand: 'J+0', titre: 'Top départ', texte: 'Vous remplissez le formulaire en 5 minutes, je vous rappelle pour valider le devis. Le compteur démarre à réception de l’acompte et de vos contenus : textes, logo, photos.' },
+  { n: '02', quand: 'J+2', titre: 'Maquette en 48 h', texte: 'Vous recevez un lien vers votre futur site. Vous demandez des retouches, je les fais.' },
+  { n: '03', quand: 'J+3', titre: 'Mise en ligne', texte: 'Votre site est en ligne sur votre nom de domaine et déclaré à Google. Il apparaît en général dans les résultats en quelques jours à quelques semaines.' },
+];
+---
+<section id="methode" class="theme-dark grain scroll-mt-16 overflow-hidden">
+  <div class="section">
+    <div class="max-w-3xl">
+      <p class="kicker">04 / Comment ça marche</p>
+      <h2 data-split class="h2-size">Trois étapes, trois jours</h2>
+    </div>
+    <ol class="mt-16 grid gap-5 md:grid-cols-3" data-stagger>
+      {etapes.map((e) => (
+        <li class="glass rounded-3xl p-7 md:p-8">
+          <span class="tnum font-serif text-6xl leading-none text-coral">{e.quand}</span>
+          <h3 class="mt-8 text-2xl">{e.titre}</h3>
+          <p class="mt-3 leading-relaxed text-mist">{e.texte}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 max-w-2xl text-mist" data-reveal>Formule Premium (réservation ou boutique en ligne) : mise en ligne sous 7 jours.</p>
+  </div>
+</section>
