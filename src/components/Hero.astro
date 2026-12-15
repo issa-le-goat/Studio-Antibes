@@ -4,51 +4,65 @@ import Icon from './Icon.astro';
 import { offres } from '../data/offres';
 import { studio } from '../data/site';
 
+// Sans JS : délais relatifs. Avec JS : les vraies dates (data-date = jours à ajouter).
 const reperes = [
-  { label: 'Maquette', valeur: '48 h' },
-  { label: 'En ligne', valeur: '72 h' },
-  { label: 'À partir de', valeur: offres[0]?.prix ?? '' },
+  { label: 'Maquette', valeur: '48 h', jours: 2 },
+  { label: 'En ligne', valeur: '72 h', jours: 3 },
 ];
 ---
 <section data-hero class="relative overflow-x-clip">
-  <div class="wrap grid gap-x-14 pt-10 md:grid-cols-2 md:pt-14">
-    <div class="md:col-start-1 md:row-start-1">
-    <p class="tag rise text-ink-2">Studio web à {studio.ville}, {studio.departement}</p>
-    <h1 class="rise mt-6 text-[clamp(3.25rem,12.4vw,11.5rem)] md:whitespace-nowrap leading-[0.88] tracking-[-0.035em]" style="--d:60ms">
-      Votre site pro<br />en <span class="whitespace-nowrap text-med">72&nbsp;h</span>
+  <div class="wrap grid gap-x-14 pt-8 md:grid-cols-2 md:pt-14">
+    <h1 class="md:col-span-2 md:col-start-1 md:row-start-1">
+      <span data-hero-in class="tag rise font-sans text-ink-2">Création de sites internet à {studio.ville}, {studio.departement}</span>
+      <span class="rise mt-6 block text-[clamp(3.5rem,12.4vw,11.5rem)] leading-[0.88] tracking-[-0.035em] md:whitespace-nowrap" style="--d:60ms">
+        <span class="hl" style="--i:0"><span>Votre site pro</span></span><span class="hl" style="--i:1"><span>en <span class="whitespace-nowrap text-med max-md:text-[2.1em]">72&nbsp;h</span></span></span>
+      </span>
     </h1>
+
+    <div data-hero-in style="--i:1" class="rise mt-8 md:col-start-1 md:row-start-2 md:mt-12">
+      <p class="max-w-[27rem] text-xl leading-relaxed text-ink-2">
+        Pour les commerçants et artisans d’Antibes et de la Côte d’Azur. Un site clair et rapide, à prix fixe : dès {offres[0]?.prix}.
+      </p>
+      <a href="/commander" class="btn-primary mt-8 h-14 px-7 text-lg">Commander mon site <Icon name="arrow" class="arrow" /></a>
     </div>
 
-      <div class="rise mt-10 md:col-start-1 md:row-start-2 md:mt-12" style="--d:120ms">
-        <p class="max-w-[27rem] text-xl leading-relaxed text-ink-2">
-          Pour les commerçants et artisans du Drouais. Un site clair et rapide, compté à partir de votre acompte et de vos contenus.
-        </p>
-        <a href="/commander" class="btn-primary mt-8 h-14 px-7 text-lg">Commander mon site <Icon name="arrow" class="arrow" /></a>
-        <dl class="mt-10 max-w-sm space-y-2 text-ink-2">
-          {reperes.map((r) => (
-            <div class="leader"><dt>{r.label}</dt><span class="leader-dots" aria-hidden="true"></span><dd class="tnum font-medium text-ink">{r.valeur}</dd></div>
-          ))}
-        </dl>
-      </div>
+    <!-- Carte d'info vivante (principe emprunté à la carte « Next race » de landonorris.com) -->
+    <aside data-hero-in style="--i:2" aria-labelledby="dates-titre" class="rise mt-10 max-w-sm self-start rounded-[12px] border border-ink/10 bg-card p-5 lg:col-start-2 lg:row-start-1 lg:mt-2 lg:w-[22rem] lg:justify-self-end">
+      <p id="dates-titre" class="flex items-center gap-2 font-medium"><Icon name="clock" class="text-med" /> Vos contenus envoyés aujourd’hui&nbsp;?</p>
+      <dl class="mt-4 space-y-2 text-ink-2">
+        {reperes.map((r, n) => (
+          <div class="leader"><dt>{r.label}</dt><span class="leader-dots" style={`--n:${n}`} aria-hidden="true"></span><dd class="tnum font-medium text-ink" data-date={r.jours}>{r.valeur}</dd></div>
+        ))}
+      </dl>
+      <p class="mt-3 text-[15px] text-ink-3">Compté à réception de l’acompte et des contenus. Premium : 7 jours.</p>
+    </aside>
 
-      <!-- La maquette déborde sur la section suivante -->
-      <figure class="rise relative z-10 mt-12 -mb-24 md:col-start-2 md:row-span-2 md:row-start-1 md:self-end md:-mb-40" style="--d:180ms">
-        <MiniSite
-          domaine="boulangerie-exemple.fr"
-          nom="Le Fournil du Marché"
-          metier="Boulangerie artisanale · Dreux"
-          accroche="Pain au levain, cuit sur place chaque matin"
-          cta="Appeler"
-          palette={{ fond: '#f6eddc', marque: '#7a3e12', texte: '#2b1a0c', doux: '#efe1c6' }}
-          lignes={[
-            { label: 'Baguette tradition', valeur: '1,30 €' },
-            { label: 'Pain de campagne', valeur: '3,90 €' },
-            { label: 'Croissant au beurre', valeur: '1,20 €' },
-            { label: 'Tarte aux pommes (6 p.)', valeur: '16,50 €' },
-          ]}
-          horaires="Mar – sam 6 h 30 – 19 h 30, dim 7 h – 13 h"
-        />
-        <figcaption class="sr-only">Exemple : le site d’une boulangerie de Dreux, formule Essentiel</figcaption>
-      </figure>
+    <!-- La maquette se dévoile par tranches et déborde sur la section suivante -->
+    <figure data-hero-fig data-build-host class="relative z-10 mt-12 -mb-20 md:col-start-2 md:row-span-2 md:row-start-1 md:self-start md:mt-[calc(min(12.4vw,11.5rem)*1.55)] md:-mb-40">
+      <MiniSite
+        domaine="boulangerie-exemple.fr"
+        nom="Le Fournil du Marché"
+        metier="Boulangerie artisanale · Antibes"
+        accroche="Pain au levain, cuit sur place chaque matin"
+        cta="Appeler"
+        palette={{ fond: '#f6eddc', marque: '#7a3e12', texte: '#2b1a0c', doux: '#efe1c6' }}
+        lignes={[
+          { label: 'Baguette tradition', valeur: '1,30 €' },
+          { label: 'Pain de campagne', valeur: '3,90 €' },
+          { label: 'Croissant au beurre', valeur: '1,20 €' },
+          { label: 'Tarte aux pommes (6 p.)', valeur: '16,50 €' },
+        ]}
+        horaires="Mar – sam 6 h 30 – 19 h 30, dim 7 h – 13 h"
+        tuiles={[
+          { nom: 'Le levain', prix: '4,20 €', fond: '#c98a4b', texte: '#2b1a0c' },
+          { nom: 'Viennoiseries', prix: 'dès 1,10 €', fond: '#efd9ae', texte: '#2b1a0c' },
+          { nom: 'Pâtisseries', prix: 'dès 3,50 €', fond: '#5b3a24', texte: '#f6eddc' },
+        ]}
+      />
+      <span class="slices" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <!-- Le tampon du bon de commande, posé quand le site est « en ligne » -->
+      <span class="stamp-online" aria-hidden="true">En ligne<small>J+3</small></span>
+      <figcaption class="sr-only">Exemple : le site d’une boulangerie d’Antibes, formule Essentiel</figcaption>
+    </figure>
   </div>
 </section>

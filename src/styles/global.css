@@ -3,7 +3,7 @@
 @import '@fontsource/instrument-serif/400.css';
 
 /*
-  Direction v2 « rue commerçante de Dreux », poussée jusqu'à l'interface (.design/direction.md)
+  Direction v2 « rue commerçante d’Antibes », poussée jusqu'à l'interface (.design/direction.md)
   - Aplats pleine section : sable, bleu Méditerranée, ardoise, corail, bleu nuit
   - Une seule superfamille : Instrument Serif (titres) + Instrument Sans (tout le reste)
   - Étiquettes de prix (.tag) à la place des étiquettes numérotées
@@ -43,8 +43,11 @@
 
   --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
   --font-serif: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  /* Mono système, seulement dans les sites d'exemple : aucune police de plus à charger */
+  --font-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);    /* expo.out : la seule courbe du site */
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1); /* expo.inOut : rideaux */
 }
 
 :root { interpolate-size: allow-keywords; }
@@ -60,9 +63,15 @@ h3 { @apply font-medium; }
 @utility btn {
   @apply relative inline-flex h-12 items-center justify-center gap-2 rounded-[12px] px-6 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.98];
 }
-@utility btn-primary { @apply btn bg-coral text-night hover:bg-coral-hi; }
-@utility btn-secondary { @apply btn border border-ink/15 bg-card text-ink hover:border-ink/30 hover:bg-raised; }
-@utility btn-ghost { @apply btn border border-white/20 text-white hover:border-white/40 hover:bg-white/5; }
+/* Survol : un aplat plus clair balaie le bouton de gauche à droite (une seule couleur, pas un dégradé de teinte) */
+@utility btn-primary { @apply btn bg-coral text-night; background-image: linear-gradient(var(--color-coral-hi) 0 0); }
+@utility btn-secondary { @apply btn border border-ink/15 bg-card text-ink hover:border-ink/30; background-image: linear-gradient(var(--color-raised) 0 0); }
+@utility btn-ghost { @apply btn border border-white/20 text-white hover:border-white/40; background-image: linear-gradient(rgb(255 255 255 / 0.08) 0 0); }
+.btn-primary, .btn-secondary, .btn-ghost { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size 0.5s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out); }
+.btn-primary:hover, .btn-secondary:hover, .btn-ghost:hover { background-size: 100% 100%; }
+/* Lien : soulignement qui pousse */
+.link { background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out), color 0.2s var(--ease-out); padding-bottom: 2px; }
+.link:hover, .link:focus-visible { background-size: 100% 1px; }
 .btn-primary .arrow, .btn-secondary .arrow, .btn-ghost .arrow, .link-arrow .arrow { transition: transform 0.2s var(--ease-out); }
 .btn-primary:hover .arrow, .btn-secondary:hover .arrow, .btn-ghost:hover .arrow, .link-arrow:hover .arrow { transform: translateX(3px); }
 
@@ -105,7 +114,105 @@ details.acc[open]::details-content { block-size: auto; }
   [data-autoscroll-host]:hover .autoscroll-page { translate: 0 calc(-100% + var(--vp)); transition: translate 9s linear; }
 }
 
-/* Une seule entrée au chargement, sans JS */
+/* ---------- Mouvement niveau 2 (src/scripts/motion.ts) ----------
+   Les états de départ n'existent que sous html.motion : sans JS ou en mouvement réduit, tout est visible. */
+/* Opacité plutôt que visibility : le texte reste lu par les lecteurs d'écran et trouvable (Ctrl+F)
+   tant que GSAP, chargé à la première interaction, ne l'a pas révélé. */
+.motion [data-reveal-lines], .motion [data-reveal], .motion [data-clip], .motion [data-fiche],
+.motion [data-stagger] > * { opacity: 0; }
+.motion .rise { animation: none; }
+
+/* Entrée du Hero en CSS seul, jouée dès la première image (aucun JS à attendre) */
+.hl { display: block; overflow: clip; padding-block: 0.14em; margin-block: -0.14em; }
+.hl > span { display: block; }
+@keyframes hl-up { from { transform: translateY(115%); } }
+@keyframes in-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes settle { from { transform: translateY(32px); } }
+@keyframes draw { from { transform: scaleX(0); } }
+.motion .hl > span { animation: hl-up 1.2s var(--ease-out) both; animation-delay: calc(100ms + var(--i, 0) * 100ms); }
+.motion [data-hero-in] { animation: in-up 0.9s var(--ease-out) both; animation-delay: calc(450ms + var(--i, 0) * 80ms); }
+/* Tranches (principe emprunté à Floema) : 5 volets de rideau métallique qui se lèvent en décalé,
+   comme une boutique qui ouvre le matin. Les volets n'existent visuellement que sous .motion. */
+.slices { position: absolute; inset: 0; z-index: 20; display: none; border-radius: 16px; overflow: clip; pointer-events: none; }
+.slices > i {
+  flex: 1; transform-origin: top; background-color: var(--color-slate);
+  background-image: repeating-linear-gradient(#1f2b3a 0 2px, transparent 2px 14px);
+}
+@keyframes lift { to { transform: scaleY(0); } }
+.motion .slices { display: flex; }
+.motion [data-hero-fig].play .slices > i { animation: lift 1.1s var(--ease-in-out) both; animation-delay: calc(100ms + var(--s, 0) * 90ms); }
+.slices > i:nth-child(2) { --s: 1; } .slices > i:nth-child(3) { --s: 2; } .slices > i:nth-child(4) { --s: 3; } .slices > i:nth-child(5) { --s: 4; }
+/* ---------- Entrée : le site se construit sous vos yeux ----------
+   Quand la maquette entre dans l'écran (motion.ts ajoute .play) : le rideau se lève sur une page vide,
+   les blocs se posent un à un pendant que l'horloge compte de 0 h à 72 h, puis le tampon « En ligne » tombe.
+   Sans JS ou en mouvement réduit : site complet, horloge à 72 h, tampon posé. */
+@property --h { syntax: '<integer>'; inherits: true; initial-value: 72; } /* inherits : le ::after lit la valeur animée */
+.build-clock { --h: 72; min-width: 3.2em; text-align: right; }
+.build-clock::after { counter-reset: h var(--h); content: counter(h) '\a0h'; }
+.build-bar { transform: scaleX(1); }
+@keyframes clock { from { --h: 0; } to { --h: 72; } }
+@keyframes bar { from { transform: scaleX(0); } }
+@keyframes build { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-8deg) scale(1.8); } 60% { opacity: 1; transform: rotate(-8deg) scale(0.94); } 100% { opacity: 1; transform: rotate(-8deg) scale(1); } }
+.stamp-online {
+  position: absolute; z-index: 21; right: 6%; bottom: 14%; display: grid; place-items: center; line-height: 1;
+  padding: 0.6rem 1.1rem; border: 3px solid var(--color-coral-ink); border-radius: 10px; color: var(--color-coral-ink);
+  background: rgb(251 248 242 / 0.9); font-family: var(--font-serif); font-size: 2.4rem; transform: rotate(-8deg);
+  box-shadow: 0 10px 24px -12px rgb(168 54 28 / 0.45);
+}
+.stamp-online small { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; margin-top: 0.3rem; }
+.motion [data-build-host] [data-build], .motion [data-hero-fig] .stamp-online { opacity: 0; }
+.motion [data-build-host] .build-clock { --h: 0; }
+.motion [data-build-host] .build-bar { transform: scaleX(0); }
+.motion [data-build-host].play [data-build] { animation: build 0.7s var(--ease-out) both; animation-delay: calc(var(--bd, 1000ms) + var(--b, 0) * 190ms); }
+.motion [data-build-host].play .build-clock { animation: clock 1.9s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--bd, 1000ms) - 100ms) both; }
+.motion [data-build-host].play .build-bar { animation: bar 1.9s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--bd, 1000ms) - 100ms) both; }
+.motion [data-hero-fig].play .stamp-online { animation: stamp 0.55s var(--ease-out) 2900ms both; }
+.motion [data-hero] .leader-dots { transform-origin: left center; animation: draw 1.2s var(--ease-out) both; animation-delay: calc(800ms + var(--n, 0) * 80ms); }
+html.lenis, html.lenis body { height: auto; }
+.lenis-smooth { scroll-behavior: auto !important; }
+.lenis-stopped { overflow: clip; }
+[data-frise-line] { transform-origin: left center; }
+/* La rue : état de départ (trait non tracé, façades vides, vitrines éteintes) seulement sous .motion */
+.motion [data-rue] .t { stroke-dasharray: 1; stroke-dashoffset: 1; stroke-opacity: 0.9; fill-opacity: 0; }
+.motion [data-rue] .rue-txt { opacity: 0; }
+
+/* ---------- Rue cliquable (rue.ts ajoute .rue-on) : survol volontairement évident ----------
+   le bâtiment se soulève, un cadre corail l'entoure, une bulle « Voir le site → » sort du toit,
+   les autres boutiques s'effacent. Même chose au clavier (focus). */
+.cadre { fill: none; stroke: var(--color-coral); stroke-width: 4; opacity: 0; }
+.bulle { opacity: 0; pointer-events: none; }
+.bulle rect { fill: var(--color-coral); }
+.bulle text { font-family: var(--font-sans); font-size: 18px; font-weight: 500; fill: var(--color-night); }
+.rue-on .rue-b { cursor: pointer; outline: none; transform-box: fill-box; transition: transform 0.45s var(--ease-out), opacity 0.3s var(--ease-out); }
+.rue-on .cadre, .rue-on .bulle { transition: opacity 0.25s var(--ease-out), transform 0.45s var(--ease-out); }
+.rue-on .bulle { transform: translateY(10px); }
+.rue-on .rue-b:is(:hover, :focus-visible) { transform: translateY(-14px); }
+.rue-on .rue-b:is(:hover, :focus-visible) :is(.cadre, .bulle) { opacity: 1; transform: none; }
+.rue-on:has(.rue-b:is(:hover, :focus-visible)) .rue-b:not(:hover, :focus-visible) { opacity: 0.4; }
+.rue-on .rue-b:active { transform: translateY(-8px); }
+
+/* Fenêtre du site d'exemple */
+.exemple {
+  width: min(1040px, calc(100vw - 24px)); height: min(860px, calc(100svh - 24px)); overflow: hidden; margin: auto;
+  border: 0; border-radius: 16px; padding: 0; background: var(--color-paper); color: var(--color-ink);
+  box-shadow: 0 24px 64px -24px rgb(7 13 34 / 0.6);
+}
+.exemple[open] { display: block; }
+.demo-scroll { scrollbar-width: thin; }
+/* Prix, codes et boutons des sites d'exemple restent sur une ligne */
+.demo-scroll :is(span:is(.tnum, .font-mono, .rounded-full, [class*='rounded-[']), li.flex > span:last-child) { white-space: nowrap; }
+.exemple::backdrop { background: rgb(7 13 34 / 0.72); }
+html:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .exemple[open] { animation: in-up 0.5s var(--ease-out); }
+  .exemple[open]::backdrop { animation: fade 0.3s var(--ease-out); }
+}
+@keyframes fade { from { opacity: 0; } }
+/* Masque des lignes découpées : on lui laisse la place des jambages (p, J) pour qu'ils ne soient pas rognés */
+.ln-mask { padding-block: 0.14em; margin-block: -0.14em; }
+
+/* Sans JS : une seule entrée au chargement */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .rise { animation: rise 0.5s var(--ease-out) both; animation-delay: var(--d, 0ms); }
 

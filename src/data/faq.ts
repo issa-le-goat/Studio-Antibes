@@ -28,7 +28,7 @@ export const faq = [
     r: 'Un acompte de 30 % au lancement, le solde à la mise en ligne, une fois le site validé. Les prix sont nets : TVA non applicable (micro-entreprise).',
   },
   {
-    q: 'Travaillez-vous seulement à Dreux ?',
-    r: 'Je suis basé à Dreux et je privilégie les commerces de l’Eure-et-Loir (Chartres, Vernouillet, Anet, Nogent-le-Roi…), mais tout se fait aussi très bien à distance.',
+    q: 'Travaillez-vous seulement à Antibes ?',
+    r: 'Je suis basé à Antibes et je privilégie les commerces des Alpes-Maritimes (Juan-les-Pins, Biot, Vallauris, Cannes, Nice…), mais tout se fait aussi très bien à distance.',
   },
 ];

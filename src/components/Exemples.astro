@@ -1,0 +1,46 @@
+---
+// Une fenêtre par boutique de la rue : un vrai site d'exemple, avec sa propre direction artistique,
+// qui défile dans un cadre de navigateur et se construit à l'ouverture (rue.ts).
+import Icon from './Icon.astro';
+import Boulangerie from './demos/Boulangerie.astro';
+import Fleuriste from './demos/Fleuriste.astro';
+import Coiffeur from './demos/Coiffeur.astro';
+import Restaurant from './demos/Restaurant.astro';
+import Plombier from './demos/Plombier.astro';
+import Garage from './demos/Garage.astro';
+import { commerces } from '../data/commerces';
+import { offres } from '../data/offres';
+const pages = { boulangerie: Boulangerie, fleuriste: Fleuriste, coiffeur: Coiffeur, restaurant: Restaurant, plombier: Plombier, garage: Garage } as const;
+const nomFormule = (id: string) => offres.find((o) => o.id === id)?.nom ?? id;
+---
+{commerces.map((c) => {
+  const Page = pages[c.id as keyof typeof pages];
+  return (
+    <dialog id={`exemple-${c.id}`} class="exemple" aria-labelledby={`exemple-${c.id}-titre`} data-lenis-prevent>
+      <div class="flex h-full flex-col p-3 md:p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-sm text-ink-2 md:text-[15px]">Site d’exemple · commerce fictif</p>
+            <h2 id={`exemple-${c.id}-titre`} class="mt-1 text-3xl leading-none md:text-5xl">{c.metier}<span class="text-ink-3 max-md:sr-only"> · {c.nom}</span></h2>
+          </div>
+          <form method="dialog"><button class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 transition-colors hover:bg-raised" aria-label="Fermer"><Icon name="close" /></button></form>
+        </div>
+        <div data-build-host class="mt-3 flex min-h-0 md:mt-4 flex-1 flex-col overflow-hidden rounded-[14px] border border-ink/15 bg-card" style="--bd:200ms">
+          <div class="flex items-center gap-2 border-b border-line px-4 py-2.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
+            <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 text-[12px] text-ink-3">{c.domaine}</span>
+            <span class="build-clock tnum text-[12px] font-medium text-med"></span>
+          </div>
+          <span class="build-bar block h-[2px] origin-left bg-med" aria-hidden="true"></span>
+          <div class="demo-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" tabindex="0" role="region" aria-label={`Site d’exemple ${c.nom}, à faire défiler`}>
+            <Page />
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 md:mt-4">
+          <p class="text-ink-2 max-md:hidden">Faites défiler le site. Formule conseillée : <strong class="font-medium text-ink">{nomFormule(c.formule)}</strong>.</p>
+          <a href={`/commander?formule=${c.formule}`} class="btn-primary max-md:w-full max-md:justify-center">Commander ce site <Icon name="arrow" class="arrow" /></a>
+        </div>
+      </div>
+    </dialog>
+  );
+})}

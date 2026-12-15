@@ -30,7 +30,7 @@ export const realisations: Realisation[] = [
       lignes: [
         { label: 'Bouquet du jour', valeur: 'dès 25 €' },
         { label: 'Composition mariage', valeur: 'sur devis' },
-        { label: 'Livraison à Dreux', valeur: '5 €' },
+        { label: 'Livraison à Antibes', valeur: '5 €' },
       ],
     },
   },

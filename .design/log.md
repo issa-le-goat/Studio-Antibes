@@ -1,3 +1,12 @@
 - 1 · brief · mode redesign v2, branche redesign/v2 depuis main ; inventaire des Manques (aucune photo : sections conçues sans)
 - 3 · unslop + awwwards.md · audit avec remplaçants, direction ardoise poussée jusqu'à l'interface, 4 gestes, plan par section ; en attente d'Issa
 - étape 5-7 · construction v2 + tours 1 et 2 · voir review.md (6,7 puis 7,1 / 10)
+- 3 · direction v3 · unslop + motion.md + ui-ux-pro-max (gsap) · mouvement niveau 2, 4 gestes, 2 épinglages (Issa : « animations incroyables », direction v2 déjà validée → enchaîné sans pause)
+- v4 · 1 · design-studio · reprise ; worktree redesign/v4 depuis la v3 non commitée ; veille : Lando Norris (SOTY 2025), Igloo (SOTY 2024), Lusion (SOTY 2023), Floema (SOTM mai 2026), Locomotive, Obys ; Awwwards bloque l'automate (403)
+- v4 · 7 tour 0 · webapp-testing (Playwright) + checks.js · 9 défauts listés dans review.md, 6,9/10
+- v4 · 3 · unslop + ponytail · direction « la rue s'allume », 3 emprunts nommés ; enchaîné sans pause (Issa : tout d'une traite, rendu après auto-critique)
+- v4 · 5-7 · ponytail + unslop + Playwright · tours 1 et 2 : 4 bugs trouvés et corrigés (dont 2 déjà présents en v3), AA partout, 7,6/10
+- v4 · tour 3 · Antibes partout + entrée « le site se construit » (horloge 0→72 h, tampon En ligne)
+- v4 · tour 4 · rue cliquable : 6 sites d'exemple en dialog, survol évident, clavier OK
+- v4 · tour 4 · rue cliquable : 6 sites d'exemple en dialog, survol évident, clavier OK
+- 2026-12-15 · ui-ux-pro-max + unslop + ponytail · Fenêtres de la rue : 6 vrais sites d'exemple défilables (components/demos/), une DA par métier. Boulangerie crème/brun et pains dessinés · Fleuriste = démo Réalisations extraite et partagée · Coiffeur noir/ivoire/laiton éditorial + module de réservation · Restaurant sable/vert d'eau/terre cuite, ardoise en mono · Plombier blanc/rouge signal/bleu, gras, tarifs affichés · Garage anthracite/jaune sécurité, mono. Mise en page par @container (largeur du cadre). Mono = police système (pas de police en plus, la CSP bloquait la version embarquée).

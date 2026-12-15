@@ -1,0 +1,66 @@
+---
+// Site d'exemple : fleuriste (Atelier Pivoine). Utilisé dans Réalisations et dans la fenêtre de la rue.
+// Mise en page pilotée par la largeur du cadre (@container), pas par celle de l'écran.
+import Fleurs from '../Fleurs.astro';
+// Fleurs dessinées en SVG (pas de photo disponible, voir .design/brief.md, Manques)
+const fleurs = [
+  { nom: 'Pivoines', sorte: 'pivoine', fond: '#f3dfe3', texte: '#4a1626' },
+  { nom: 'Renoncules', sorte: 'renoncule', fond: '#f8ecd0', texte: '#3a2a08' },
+  { nom: 'Eucalyptus', sorte: 'eucalyptus', fond: '#e3eadf', texte: '#1d2a1b' },
+  { nom: 'Roses anglaises', sorte: 'rose', fond: '#f9e6ea', texte: '#4a1626' },
+] as const;
+const bouquets = [
+  { nom: 'Champêtre', prix: '25 €', sorte: 'champetre', fond: '#f8ecd0' },
+  { nom: 'Pivoines', prix: '39 €', sorte: 'pivoine', fond: '#fbf1f3' },
+  { nom: 'Blanc pur', prix: '32 €', sorte: 'blanc', fond: '#e9e2d6' },
+  { nom: 'Sauvage', prix: '29 €', sorte: 'eucalyptus', fond: '#e3eadf' },
+] as const;
+---
+<div class="@container" style="background:#f8eeee;color:#2a1218">
+          <div class="flex items-center justify-between px-6 py-4 text-xs @2xl:px-10">
+            <span class="font-serif text-2xl" style="color:#8c2f4a">Atelier Pivoine</span>
+            <span class="hidden gap-6 opacity-70 @xl:flex"><span>Bouquets</span><span>Mariages</span><span>Atelier</span><span>Contact</span></span>
+            <span class="rounded-full px-3 py-1.5 font-medium text-white" style="background:#8c2f4a">Commander</span>
+          </div>
+          <div class="grid items-center gap-8 px-6 pt-6 pb-12 @2xl:grid-cols-2 @2xl:px-10">
+            <div>
+              <p class="text-xs opacity-70">Fleuriste · Antibes</p>
+              <p class="mt-2 font-serif text-5xl leading-[1] @2xl:text-7xl">Bouquets de saison, composés le matin même</p>
+              <p class="mt-4 text-sm opacity-75">Fleurs de producteurs de la région, bouquets sur mesure et livraison à Antibes et Juan-les-Pins.</p>
+              <span class="mt-5 inline-block rounded-full px-4 py-2 text-sm font-medium text-white" style="background:#8c2f4a">Voir les bouquets</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              {fleurs.map((f) => (
+                <div class="relative flex aspect-[4/3] items-end overflow-hidden rounded-[14px] p-4" style={`background:${f.fond};color:${f.texte}`}>
+                  <Fleurs sorte={f.sorte} class="absolute inset-x-0 top-0 h-[82%] w-full" />
+                  <span class="relative font-serif text-2xl leading-none">{f.nom}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="px-6 py-12 @2xl:px-10" style="background:#f1dfe1">
+            <p class="font-serif text-4xl">Bouquets du moment</p>
+            <div class="mt-6 grid grid-cols-2 gap-4 @2xl:grid-cols-4">
+              {bouquets.map((b) => (
+                <div>
+                  <div class="aspect-square overflow-hidden rounded-[14px] pt-4" style={`background:${b.fond}`}><Fleurs sorte={b.sorte} class="h-full w-full" /></div>
+                  <p class="mt-2 flex justify-between text-sm"><span>{b.nom}</span><span class="tnum font-medium">{b.prix}</span></p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="grid gap-8 px-6 py-12 @xl:grid-cols-2 @2xl:px-10">
+            <div>
+              <p class="font-serif text-4xl">L’atelier</p>
+              <p class="mt-3 text-sm leading-relaxed opacity-80">Chaque matin, les fleurs arrivent de producteurs de la région. Elles sont triées, puis composées à la main selon la saison.</p>
+            </div>
+            <div class="rounded-[14px] bg-white/70 p-5 text-sm">
+              <p class="font-medium">Horaires</p>
+              <ul class="mt-2 space-y-1.5 opacity-80">
+                <li class="flex justify-between"><span>Mardi – samedi</span><span class="tnum">9 h – 19 h</span></li>
+                <li class="flex justify-between"><span>Dimanche</span><span class="tnum">9 h – 13 h</span></li>
+                <li class="flex justify-between"><span>Lundi</span><span>Fermé</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>

@@ -1,0 +1,86 @@
+---
+// Site d'exemple : boulangerie. Marché provençal, pain chaud : crème, brun, blé. Serif + Sans.
+const fournees = [
+  { h: '6 h 30', quoi: 'Baguettes tradition' },
+  { h: '7 h 00', quoi: 'Croissants, pains au chocolat' },
+  { h: '11 h 00', quoi: 'Fougasse aux olives' },
+  { h: '16 h 30', quoi: 'Deuxième fournée de baguettes' },
+];
+// Chaque produit dessiné en aplats (viewBox 0 0 120 90)
+const vitrine = [
+  { nom: 'Baguette tradition', prix: '1,30 €', fond: '#f3e3c3',
+    svg: '<rect x="8" y="38" width="104" height="18" rx="9" fill="#d9a865" transform="rotate(-12 60 47)"/><path d="M30 52l10-8M52 48l10-8M74 44l10-8" stroke="#b07636" stroke-width="3" stroke-linecap="round" transform="rotate(-12 60 47)"/>' },
+  { nom: 'Pain de campagne', prix: '3,90 €', fond: '#efd9ae',
+    svg: '<ellipse cx="60" cy="52" rx="42" ry="26" fill="#a86a32"/><ellipse cx="60" cy="46" rx="38" ry="20" fill="#c98a4b"/><path d="M38 46q8-8 16 0M58 42q8-8 16 0" stroke="#7a3e12" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+  { nom: 'Fougasse aux olives', prix: '3,20 €', fond: '#f3e3c3',
+    svg: '<path d="M60 12C92 22 104 50 92 78H28C16 50 28 22 60 12z" fill="#d9a865"/><ellipse cx="48" cy="44" rx="4" ry="9" fill="#f3e3c3"/><ellipse cx="72" cy="44" rx="4" ry="9" fill="#f3e3c3"/><ellipse cx="60" cy="64" rx="10" ry="4" fill="#f3e3c3"/><circle cx="60" cy="32" r="3" fill="#3d3a26"/><circle cx="44" cy="62" r="3" fill="#3d3a26"/><circle cx="76" cy="62" r="3" fill="#3d3a26"/>' },
+  { nom: 'Croissant au beurre', prix: '1,20 €', fond: '#efd9ae',
+    svg: '<path d="M18 62Q60 8 102 62Q86 54 76 60Q60 40 44 60Q34 54 18 62z" fill="#c98a4b"/><path d="M44 58Q52 42 60 40Q68 42 76 58" stroke="#a86a32" stroke-width="3" fill="none"/>' },
+  { nom: 'Pan bagnat', prix: '6,50 €', fond: '#e8ecd8',
+    svg: '<path d="M20 50a40 26 0 0 1 80 0z" fill="#d9a865"/><rect x="18" y="50" width="84" height="6" rx="3" fill="#7d9a5a"/><rect x="20" y="56" width="80" height="5" fill="#d9553f"/><path d="M20 61h80a40 12 0 0 1-80 0z" fill="#c98a4b"/>' },
+  { nom: 'Tarte tropézienne', prix: '4,80 €', fond: '#f3e3c3',
+    svg: '<ellipse cx="60" cy="40" rx="46" ry="14" fill="#d9a865"/><rect x="14" y="40" width="92" height="12" fill="#fff6e3"/><ellipse cx="60" cy="58" rx="46" ry="12" fill="#c98a4b"/><circle cx="44" cy="36" r="2" fill="#fff"/><circle cx="64" cy="33" r="2" fill="#fff"/><circle cx="80" cy="38" r="2" fill="#fff"/>' },
+];
+---
+<div class="@container" style="background:#f6eddc;color:#2b1a0c">
+  <div class="flex items-center justify-between gap-4 px-5 py-4 @2xl:px-10">
+    <span class="font-serif text-2xl" style="color:#7a3e12">Le Fournil du Marché</span>
+    <span class="hidden gap-6 text-sm opacity-75 @2xl:flex"><span>Pains</span><span>Viennoiseries</span><span>Commandes</span><span>Infos</span></span>
+    <span class="rounded-full px-4 py-2 text-sm font-medium text-white" style="background:#7a3e12">Appeler</span>
+  </div>
+
+  <div class="grid items-center gap-8 px-5 pt-6 pb-12 @2xl:grid-cols-[1.1fr_1fr] @2xl:px-10">
+    <div>
+      <p data-build style="--b:0" class="text-sm opacity-75">Boulangerie artisanale · Vieil Antibes</p>
+      <p data-build style="--b:1" class="mt-3 font-serif text-[2.75rem] leading-[0.95] @2xl:text-7xl">Pain au levain, cuit sur place chaque matin</p>
+      <div data-build style="--b:2" class="mt-6 flex flex-wrap gap-3 text-sm font-medium">
+        <span class="rounded-full px-5 py-2.5 text-white" style="background:#7a3e12">Commander pour demain</span>
+        <span class="rounded-full border px-5 py-2.5" style="border-color:#7a3e1240">Nos horaires</span>
+      </div>
+    </div>
+    <!-- Pains dessinés : une miche et une baguette, entailles comprises -->
+    <svg data-build style="--b:3" viewBox="0 0 320 240" class="w-full max-w-sm justify-self-center" aria-hidden="true">
+      <circle cx="160" cy="120" r="112" fill="#efd9ae" />
+      <ellipse cx="150" cy="140" rx="92" ry="60" fill="#c98a4b" />
+      <ellipse cx="150" cy="128" rx="84" ry="46" fill="#d9a865" />
+      <path d="M95 118 q20 -18 40 0 M140 112 q20 -18 40 0 M185 118 q16 -14 30 0" fill="none" stroke="#7a3e12" stroke-width="6" stroke-linecap="round" />
+      <rect x="40" y="58" width="240" height="40" rx="20" fill="#e9c891" transform="rotate(-14 160 78)" />
+      <path d="M78 86 l22 -14 M128 74 l22 -14 M178 62 l22 -14 M228 50 l18 -11" stroke="#b07636" stroke-width="5" stroke-linecap="round" transform="rotate(-2 160 78)" />
+    </svg>
+  </div>
+
+  <div class="px-5 py-10 @2xl:px-10" style="background:#7a3e12;color:#f6eddc">
+    <p class="font-serif text-3xl @2xl:text-4xl">Sorties du four</p>
+    <ol class="mt-6 grid gap-4 @xl:grid-cols-2 @3xl:grid-cols-4">
+      {fournees.map((f) => (
+        <li class="border-t pt-3" style="border-color:#f6eddc55">
+          <span class="font-serif text-4xl tnum">{f.h}</span>
+          <span class="mt-1 block text-sm opacity-85">{f.quoi}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="px-5 py-12 @2xl:px-10">
+    <p class="font-serif text-3xl @2xl:text-4xl">La vitrine du jour</p>
+    <div class="mt-6 grid grid-cols-2 gap-4 @2xl:grid-cols-3">
+      {vitrine.map((v) => (
+        <div>
+          <svg viewBox="0 0 120 90" class="aspect-[4/3] w-full rounded-[14px]" style={`background:${v.fond}`} aria-hidden="true" set:html={v.svg} />
+          <p class="mt-2 flex justify-between gap-2 text-sm"><span>{v.nom}</span><span class="tnum font-medium">{v.prix}</span></p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mx-5 mb-12 rounded-[14px] px-6 py-6 @2xl:mx-10" style="background:#efe1c6">
+    <p class="font-serif text-2xl">Commandez avant 18 h, retirez le lendemain dès 6 h 30</p>
+    <p class="mt-2 text-sm opacity-80">Gâteaux d’anniversaire, plateaux de mini-viennoiseries, pains spéciaux.</p>
+  </div>
+
+  <div class="grid gap-6 px-5 py-10 text-sm @2xl:grid-cols-3 @2xl:px-10" style="background:#2b1a0c;color:#f6eddc">
+    <div><p class="font-medium">Horaires</p><p class="mt-1 opacity-80">Mar – sam 6 h 30 – 19 h 30<br />Dim 7 h – 13 h · Lun fermé</p></div>
+    <div><p class="font-medium">Adresse</p><p class="mt-1 opacity-80">Rue de la République<br />06600 Antibes</p></div>
+    <div><p class="font-medium">Le Fournil du Marché</p><p class="mt-1 opacity-80">Farines de meuniers de la région, levain maison.</p></div>
+  </div>
+</div>

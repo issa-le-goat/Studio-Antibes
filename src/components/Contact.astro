@@ -1,11 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import Rue from './Rue.astro';
+import Exemples from './Exemples.astro';
 import { studio } from '../data/site';
 ---
 <section id="contact" class="theme-dark">
-  <div class="wrap py-14 md:py-24">
-    <p class="tag text-mist">Prochaine étape</p>
-    <h2 class="mt-6 text-[clamp(3rem,10.5vw,10rem)] leading-[0.9] tracking-[-0.03em]">Prêt à être trouvé sur <span class="text-coral">Google</span>&nbsp;?</h2>
+  <div class="wrap pt-14 pb-10 md:pt-24 md:pb-12">
+    <p data-reveal class="tag text-mist">Prochaine étape</p>
+    <h2 data-reveal-lines class="mt-6 text-[clamp(3rem,10.5vw,10rem)] leading-[0.9] tracking-[-0.03em]">Prêt à être trouvé sur <span class="text-coral">Google</span>&nbsp;?</h2>
     <div class="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
       <p class="max-w-md text-xl text-mist">Remplissez le bon de commande, je vous rappelle dans la journée.</p>
       <div class="flex flex-wrap gap-3">
@@ -16,4 +18,11 @@ import { studio } from '../data/site';
       </div>
     </div>
   </div>
+  <!-- La rue s'allume (principe emprunté au tracé de landonorris.com, Site of the Year 2025) -->
+  <p data-rue-hint hidden class="wrap flex items-center gap-2 text-mist"><Icon name="pointer" class="text-coral" /> Cliquez sur une boutique pour voir son site d’exemple<span class="md:hidden">, faites glisser pour voir toute la rue</span></p>
+  <div class="mt-4 overflow-x-auto overscroll-x-contain [scrollbar-width:thin]"><div class="w-[1000px] md:w-full"><Rue /></div></div>
+  <Exemples />
 </section>
+<script>
+  import '../scripts/rue';
+</script>

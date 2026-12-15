@@ -1,10 +1,10 @@
 // Infos générales du studio : modifie-les ici, elles sont reprises partout.
 export const studio = {
   nom: 'Studio Antibes',
-  baseline: 'Sites web pour commerçants et artisans de Dreux',
-  ville: 'Dreux',
-  departement: 'Eure-et-Loir',
-  codePostal: '28100',
+  baseline: 'Sites web pour commerçants et artisans d’Antibes',
+  ville: 'Antibes',
+  departement: 'Alpes-Maritimes',
+  codePostal: '06600',
   email: 'contact@studio-antibes.fr', // à remplacer
   telephone: '', // ex. '06 00 00 00 00'
   siret: 'SIRET en cours d’attribution', // à compléter

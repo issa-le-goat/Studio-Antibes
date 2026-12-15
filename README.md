@@ -77,7 +77,7 @@ git remote add origin https://github.com/<toi>/studio-antibes.git && git push -u
 Sans ces variables, la commande fonctionne quand même : seul l'e-mail n'est pas envoyé, et la page de confirmation ne l'annonce pas.
 
 ### 6. Nom de domaine (plus tard)
-Netlify → **Domain management → Add a domain**. Change ensuite l'URL dans `astro.config.mjs` et `public/robots.txt`. Pense à créer ta fiche **Google Business Profile** (Dreux) avec le lien du site : c'est le levier numéro un du SEO local.
+Netlify → **Domain management → Add a domain**. Change ensuite l'URL dans `astro.config.mjs` et `public/robots.txt`. Pense à créer ta fiche **Google Business Profile** (Antibes) avec le lien du site : c'est le levier numéro un du SEO local.
 
 ## Protections du formulaire
 - Champ piège invisible (honeypot) et rejet des envois faits en moins de 4 s : les robots reçoivent un faux succès.

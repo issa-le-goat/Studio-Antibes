@@ -1,0 +1,80 @@
+---
+// Site d'exemple : plombier. Utilitaire et rassurant : blanc, rouge signal, bleu outil. Sans gras, prix en mono.
+const ROUGE = '#c62d1f', BLEU = '#1d4e89';
+const tarifs = [
+  { nom: 'Déplacement à Antibes', prix: '35 €' },
+  { nom: 'Débouchage WC ou évier', prix: 'dès 90 €' },
+  { nom: 'Recherche de fuite', prix: 'dès 120 €' },
+  { nom: 'Remplacement de robinet', prix: 'dès 85 €' },
+  { nom: 'Chauffe-eau 150 L posé', prix: 'dès 690 €' },
+  { nom: 'Devis salle de bains', prix: 'gratuit' },
+];
+const etapes = [
+  ['Vous appelez', 'On vous dit tout de suite si c’est urgent et quand on passe.'],
+  ['Devis sur place', 'Le prix est annoncé avant de commencer. Pas de surprise.'],
+  ['On répare', 'Travail propre, pièces garanties, facture détaillée.'],
+];
+const zones = ['Antibes', 'Juan-les-Pins', 'Biot', 'Vallauris', 'Sophia Antipolis', 'Golfe-Juan'];
+---
+<div class="@container" style="background:#ffffff;color:#14181f">
+  <p class="px-5 py-2 text-center text-[13px] font-medium text-white @2xl:px-10" style={`background:${ROUGE}`}>Fuite, WC bouché, plus d’eau chaude ? On se déplace aujourd’hui.</p>
+  <div class="flex items-center justify-between gap-4 px-5 py-4 @2xl:px-10">
+    <span class="text-xl font-bold tracking-tight" style={`color:${BLEU}`}>Azur Plomberie</span>
+    <span class="hidden gap-6 text-sm opacity-75 @2xl:flex"><span>Tarifs</span><span>Zones</span><span>Contact</span></span>
+    <span class="rounded-[8px] px-4 py-2 text-sm font-bold text-white" style={`background:${ROUGE}`}>Appeler</span>
+  </div>
+
+  <div class="grid items-center gap-8 px-5 pt-6 pb-12 @2xl:grid-cols-[1.3fr_1fr] @2xl:px-10">
+    <div>
+      <p data-build class="text-sm font-medium" style={`--b:0;color:${BLEU}`}>Plombier · Antibes et alentours</p>
+      <p data-build style="--b:1" class="mt-3 text-[3rem] leading-[0.95] font-bold tracking-tight @2xl:text-[5.5rem]">Une fuite&nbsp;? On arrive.</p>
+      <div data-build style="--b:2" class="mt-6 flex flex-wrap gap-3 text-sm font-bold">
+        <span class="rounded-[8px] px-5 py-3 text-white" style={`background:${ROUGE}`}>Appeler maintenant</span>
+        <span class="rounded-[8px] border-2 px-5 py-3" style={`border-color:${BLEU};color:${BLEU}`}>Devis gratuit</span>
+      </div>
+    </div>
+    <!-- Goutte et clé : l'outil et le problème -->
+    <svg data-build style="--b:3" viewBox="0 0 220 200" class="w-full max-w-[16rem] justify-self-center" aria-hidden="true">
+      <rect x="10" y="10" width="200" height="180" rx="20" fill="#eef3f9" />
+      <path d="M110 34 C140 76 156 98 156 124 a46 46 0 0 1 -92 0 C64 98 80 76 110 34z" fill={BLEU} />
+      <path d="M92 126 a20 20 0 0 0 20 20" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" />
+      <path d="M150 168 L196 122" stroke={ROUGE} stroke-width="14" stroke-linecap="round" />
+      <path d="M190 104 a18 18 0 1 0 24 24 l-10 -2 l-12 -12 z" fill={ROUGE} />
+    </svg>
+  </div>
+
+  <div class="px-5 py-12 @2xl:px-10" style="background:#f1f3f6">
+    <p class="text-3xl font-bold tracking-tight">Tarifs affichés</p>
+    <div class="mt-6 grid gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
+      {tarifs.map((t) => (
+        <div class="flex items-center justify-between gap-4 rounded-[10px] bg-white px-4 py-4 text-sm">
+          <span>{t.nom}</span><span class="font-mono font-medium" style={`color:${BLEU}`}>{t.prix}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="px-5 py-12 @2xl:px-10">
+    <p class="text-3xl font-bold tracking-tight">Comment ça se passe</p>
+    <ol class="mt-6 grid gap-6 @2xl:grid-cols-3">
+      {etapes.map(([t, d], i) => (
+        <li class="border-t-4 pt-4" style={`border-color:${i === 0 ? ROUGE : BLEU}`}>
+          <span class="font-mono text-sm opacity-60">0{i + 1}</span>
+          <span class="mt-1 block text-lg font-bold">{t}</span>
+          <span class="mt-1 block text-sm opacity-75">{d}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="px-5 pb-12 @2xl:px-10">
+    <p class="text-sm font-medium">On intervient à</p>
+    <div class="mt-3 flex flex-wrap gap-2 text-sm">{zones.map((z) => <span class="rounded-full border px-3 py-1.5" style="border-color:#14181f26">{z}</span>)}</div>
+  </div>
+
+  <div class="grid gap-6 px-5 py-10 text-sm text-white @2xl:grid-cols-3 @2xl:px-10" style={`background:${BLEU}`}>
+    <div><p class="font-bold">Horaires</p><p class="mt-1 opacity-85">Lun – sam 8 h – 19 h</p></div>
+    <div><p class="font-bold">Zone</p><p class="mt-1 opacity-85">Antibes et 15 km autour</p></div>
+    <div><p class="font-bold">Garanties</p><p class="mt-1 opacity-85">Devis avant travaux, pièces garanties 2 ans.</p></div>
+  </div>
+</div>

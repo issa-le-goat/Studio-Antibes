@@ -9,34 +9,49 @@ interface Props {
   palette: { fond: string; marque: string; texte: string; doux: string };
   lignes: { label: string; valeur: string }[];
   horaires: string;
+  adresse?: string;
   compact?: boolean;
+  tuiles?: { nom: string; prix: string; fond: string; texte: string }[];
 }
-const { domaine, nom, metier, accroche, cta, palette: p, lignes, horaires, compact = false } = Astro.props;
+const { domaine, nom, metier, accroche, cta, palette: p, lignes, horaires, adresse = 'Vieil Antibes', compact = false, tuiles = [] } = Astro.props;
 ---
 <div class="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_8px_24px_rgba(31,27,22,0.08)]" aria-hidden="true">
   <div class="flex items-center gap-2 border-b border-line px-4 py-3">
     <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
     <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 text-[11px] text-ink-3">{domaine}</span>
+    <!-- Horloge de construction : 0 h → 72 h pendant que le site se monte (global.css, « Entrée ») -->
+    <span class="build-clock tnum text-[11px] font-medium text-med"></span>
   </div>
+  <span class="build-bar block h-[2px] origin-left bg-med"></span>
   <div style={`background:${p.fond};color:${p.texte}`} class={compact ? 'p-5' : 'p-6 md:p-8'}>
-    <div class="flex items-center justify-between text-[11px]">
+    <div data-build style="--b:0" class="flex items-center justify-between text-[11px]">
       <span class="font-serif text-base" style={`color:${p.marque}`}>{nom}</span>
       <span class="rounded-md px-2 py-1 font-medium text-white" style={`background:${p.marque}`}>{cta}</span>
     </div>
-    <p class="mt-5 text-[11px] opacity-70">{metier}</p>
-    <p class:list={['mt-1 font-serif leading-[1.05]', compact ? 'text-2xl' : 'text-3xl md:text-4xl']}>{accroche}</p>
+    <p data-build style="--b:1" class="mt-5 text-[11px] opacity-70">{metier}</p>
+    <p data-build style="--b:2" class:list={['mt-1 font-serif leading-[1.05]', compact ? 'text-2xl' : 'text-3xl md:text-4xl']}>{accroche}</p>
+    {tuiles.length > 0 && (
+      <div class="mt-5 hidden grid-cols-3 gap-3 sm:grid">
+        {tuiles.map((t, i) => (
+          <div data-build class="flex aspect-[4/3] flex-col justify-between rounded-lg p-3" style={`--b:${3 + i};background:${t.fond};color:${t.texte}`}>
+            <span class="self-end whitespace-nowrap rounded-md bg-white/80 px-1.5 py-0.5 text-[11px] font-medium text-[#2b1a0c] tnum">{t.prix}</span>
+            <span class="font-serif text-lg leading-none md:text-xl">{t.nom}</span>
+          </div>
+        ))}
+      </div>
+    )}
     <div class:list={["mt-5 grid gap-3", compact ? "grid-cols-1" : "sm:grid-cols-[1.3fr_1fr]"]}>
-      <ul class="rounded-lg p-3 text-[12px]" style={`background:${p.doux}`}>
+      <ul data-build class="rounded-lg p-3 text-[12px]" style={`--b:6;background:${p.doux}`}>
         {lignes.map((l) => (
           <li class="flex justify-between border-b border-black/5 py-1.5 last:border-0"><span>{l.label}</span><span class="tnum font-medium">{l.valeur}</span></li>
         ))}
       </ul>
       {!compact && (
-        <div class="rounded-lg p-3 text-[12px]" style={`background:${p.doux}`}>
+        <div data-build class="rounded-lg p-3 text-[12px]" style={`--b:7;background:${p.doux}`}>
           <p class="font-medium">Horaires</p>
           <p class="mt-1 opacity-75">{horaires}</p>
           <p class="mt-3 font-medium">Nous trouver</p>
-          <p class="mt-1 opacity-75">Centre-ville de Dreux</p>
+          <p class="mt-1 opacity-75">{adresse}</p>
         </div>
       )}
     </div>

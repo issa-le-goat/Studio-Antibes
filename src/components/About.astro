@@ -8,24 +8,24 @@ const fiche = [
   { k: 'Prix', v: 'Fixe, annoncé avant' },
 ];
 ---
-<section id="qui" class="scroll-mt-16 bg-med pt-32 pb-10 text-white md:pt-48 md:pb-16">
-  <div class="wrap">
-    <p class="tag text-white/85">Qui je suis</p>
-    <h2 class="mt-6 max-w-[16ch] text-[clamp(2.5rem,6.4vw,6rem)] leading-[0.98]">Un développeur d’ici, pour les commerces d’ici</h2>
-    <div class="mt-12 grid items-start gap-12 md:grid-cols-[1.2fr_1fr] md:gap-20">
-      <div class="max-w-[36rem] space-y-5 text-xl leading-relaxed text-white/85">
+<section id="qui" class="scroll-mt-16 bg-med pt-28 pb-12 text-white md:pt-48 md:pb-16">
+  <div class="wrap grid items-start gap-12 md:grid-cols-[1.25fr_1fr] md:gap-20">
+    <div>
+      <p data-reveal class="tag text-white/85">Qui je suis</p>
+      <h2 data-reveal-lines class="mt-6 max-w-[16ch] text-[clamp(2.5rem,6.4vw,6rem)] leading-[0.98]">Un développeur d’ici, pour les commerces d’ici</h2>
+      <div data-reveal class="mt-10 max-w-[36rem] space-y-5 text-xl leading-relaxed">
         <p>Je m’appelle {studio.responsable}, j’étudie le développement web et je vis à {studio.ville}. Trop de bonnes adresses du coin sont absentes de Google, ou coincées avec un site lent qui a coûté cher.</p>
         <p>L’IA m’aide sur la partie technique. Le temps gagné, je le passe à comprendre votre métier et à soigner les finitions.</p>
       </div>
-      <!-- Fiche d'identité, présentée comme une étiquette à œillet -->
-      <dl class="relative rotate-[-1.5deg] rounded-[6px] bg-paper p-7 pl-12 text-ink shadow-[0_12px_28px_rgba(7,13,34,0.35)] md:p-9 md:pl-14">
-        <span class="absolute top-1/2 left-5 h-4 w-4 -translate-y-1/2 rounded-full bg-med shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" aria-hidden="true"></span>
-        {fiche.map((f) => (
-          <div class="flex justify-between gap-6 border-b border-line py-3 last:border-0">
-            <dt class="text-ink-2">{f.k}</dt><dd class="text-right font-medium">{f.v}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
+    <!-- Fiche d'identité, présentée comme une étiquette à œillet, posée en face du titre -->
+    <dl data-fiche class="relative rotate-[-1.5deg] rounded-[6px] bg-paper p-7 pl-12 text-ink shadow-[0_12px_28px_rgba(7,13,34,0.35)] md:mt-16 md:p-9 md:pl-14">
+      <span class="absolute top-1/2 left-5 h-4 w-4 -translate-y-1/2 rounded-full bg-med shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]" aria-hidden="true"></span>
+      {fiche.map((f) => (
+        <div class="flex justify-between gap-6 border-b border-line py-3 last:border-0">
+          <dt class="text-ink-2">{f.k}</dt><dd class="text-right font-medium">{f.v}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

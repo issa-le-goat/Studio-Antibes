@@ -17,7 +17,7 @@ const liens = [
       <span class="hidden text-sm text-white/70 lg:inline">Sites web · {studio.ville}</span>
     </a>
     <ul class="hidden items-center gap-7 text-[15px] text-white/80 md:flex">
-      {liens.map((l) => <li><a class="transition-colors duration-150 hover:text-white" href={l.href}>{l.label}</a></li>)}
+      {liens.map((l) => <li><a class="link hover:text-white" href={l.href}>{l.label}</a></li>)}
     </ul>
     <div class="flex items-center gap-2">
       <a href="/commander" class="btn-primary !h-10 !px-5 text-[15px] max-md:hidden">Commander</a>

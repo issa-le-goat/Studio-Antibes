@@ -204,7 +204,7 @@ async function sendConfirmation(f, ref, formule) {
           <p><strong>La suite :</strong></p>
           <ol><li>Je vous appelle dans la journée pour valider le devis.</li><li>Dès réception de l’acompte (30 %) et de vos contenus, vous recevez votre maquette sous 48 h.</li><li>Votre site est en ligne 72 h après ce point de départ (formule Premium : sous 7 jours).</li></ol>
           <p>Une question ? Il suffit de répondre à cet e-mail.</p>
-          <p style="color:#64748b">— Studio Antibes, Dreux</p></div>`,
+          <p style="color:#64748b">— Studio Antibes</p></div>`,
       }),
     });
     return res.ok;
