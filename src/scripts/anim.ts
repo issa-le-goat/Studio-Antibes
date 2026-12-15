@@ -34,7 +34,7 @@ mm.add(
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         io.unobserve(e.target);
-        ctx.add(() => section(e.target as HTMLElement, pin));
+        section(e.target as HTMLElement, pin, ctx, () => alive);
       }
     }, { rootMargin: '0px 0px 60% 0px' });
 
@@ -85,12 +85,10 @@ function heroParallax() {
 }
 
 // Toutes les animations d'une section, créées quand elle approche de l'écran
-function section(sec: HTMLElement, pin: boolean) {
-  revealLines(sec);
-  curtains(sec);
-  chalk(sec);
-  if (!pin && sec.matches('[data-frise]')) friseSimple(sec);
-  rue(sec);
+// Chaque geste dans sa propre tâche : sur un téléphone lent, aucun bloc ne dépasse une image ou deux
+function section(sec: HTMLElement, pin: boolean, ctx: gsap.Context, alive: () => boolean) {
+  const gestes = [revealLines, curtains, chalk, (s: HTMLElement) => !pin && s.matches('[data-frise]') && friseSimple(s), rue];
+  gestes.forEach((g) => setTimeout(() => alive() && ctx.add(() => g(sec)), 0));
 }
 
 // Geste 1 : titres en lignes découpées
@@ -213,13 +211,15 @@ function rue(scope: ParentNode) {
   if (!svg) return;
   const traits = $$<SVGElement>('.t', svg);
   const lits = $$<SVGElement>('.lit', svg);
+  // Départs explicites, sans rendu immédiat : l'état initial est déjà en CSS (global.css).
+  // Sinon GSAP lit puis réécrit le style de chaque trait d'un bloc (≈ 300 ms sur un téléphone lent).
   const tl = gsap.timeline({
-    defaults: { ease: 'none' },
+    defaults: { ease: 'none', immediateRender: false },
     scrollTrigger: { trigger: svg, start: 'top 95%', end: 'bottom 80%', scrub: 0.6 },
   });
   tl.fromTo(traits, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, stagger: { amount: 1 } })
     .fromTo(traits, { fillOpacity: 0 }, { fillOpacity: 1, duration: 0.6, stagger: { amount: 0.6 } }, 1)
     .fromTo($$('.rue-txt', svg), { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.5)
     .fromTo(lits, { fill: '#0e1838' }, { fill: '#ffcf7a', duration: 0.3, stagger: { amount: 1, from: 'random' } }, 1.7)
-    .to(traits, { strokeOpacity: 0.18, duration: 0.5 }, 2.4);
+    .fromTo(traits, { strokeOpacity: 0.9 }, { strokeOpacity: 0.18, duration: 0.5 }, 2.4);
 }

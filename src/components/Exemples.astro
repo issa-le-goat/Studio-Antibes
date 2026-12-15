@@ -17,6 +17,8 @@ const nomFormule = (id: string) => offres.find((o) => o.id === id)?.nom ?? id;
   const Page = pages[c.id as keyof typeof pages];
   return (
     <dialog id={`exemple-${c.id}`} class="exemple" aria-labelledby={`exemple-${c.id}-titre`} data-lenis-prevent>
+      {/* Contenu créé à la première ouverture (rue.ts) : la page garde la moitié de ses éléments en moins */}
+      <template>
       <div class="flex h-full flex-col p-3 md:p-6">
         <div class="flex items-start justify-between gap-4">
           <div>
@@ -41,6 +43,7 @@ const nomFormule = (id: string) => offres.find((o) => o.id === id)?.nom ?? id;
           <a href={`/commander?formule=${c.formule}`} class="btn-primary max-md:w-full max-md:justify-center">Commander ce site <Icon name="arrow" class="arrow" /></a>
         </div>
       </div>
+      </template>
     </dialog>
   );
 })}
