@@ -1,6 +1,6 @@
 ---
 // Une rue commerçante d’Antibes, la nuit. Dessinée au trait puis allumée vitrine par vitrine
-// au fil du scroll (anim.ts, geste 3). Sans JS ou en mouvement réduit : la rue est déjà allumée.
+// au fil du scroll (global.css, animation pilotée par le scroll). Sans JS ou en mouvement réduit : la rue est déjà allumée.
 import { commerces } from '../data/commerces';
 const LIT = '#ffcf7a';
 // Dessin de chaque façade, dans l'ordre de commerces.ts
@@ -24,20 +24,27 @@ const rue = boutiques.map((b, i) => {
   return { ...b, x: bx, fen };
 });
 const rayures = (bx: number, w: number) => Array.from({ length: Math.floor((w - 24) / 22) }, (_, k) => bx + 12 + ((w - 24) % 22) / 2 + k * 22);
+// Place de chaque trait dans le tracé (--p, 0 → 1, ordre du dessin) et ordre d'allumage des vitrines (--r, mélangé
+// sans aléatoire) : global.css en tire les plages de l'animation pilotée par le scroll.
+const N = rue.reduce((a, b) => a + 6 + b.fen.length + rayures(b.x, b.w).length, 0) + 1;
+const L = rue.reduce((a, b) => a + 2 + b.fen.filter((f) => f.lit).length, 0);
+let ti = 0, li = 0;
+const t = () => { const p = ti / (N - 1); ti += 1; return `--p:${p.toFixed(3)}`; };
+const tl = () => `${t()};--r:${(((li++ * 7) % L) / L).toFixed(3)}`;
 ---
 <svg data-rue viewBox="0 -70 1440 510" role="img" aria-labelledby="rue-titre" class="block h-auto w-full">
   <title id="rue-titre">Illustration : une rue commerçante d’Antibes la nuit, vitrines allumées : boulangerie, fleuriste, coiffeur, restaurant, plombier, garage</title>
-  {rue.map((b) => (
-    <g class="rue-b" data-commerce={b.id} data-label={b.metier.toLowerCase()}>
-      <rect class="t" x={b.x + 2} y={b.top} width={b.w - 4} height={420 - b.top} fill={b.facade} pathLength="1" />
-      <rect class="t" x={b.x - 2} y={b.top - 10} width={b.w + 4} height="12" fill="#0b1430" pathLength="1" />
-      {b.fen.map((f) => <rect class:list={['t', f.lit && 'lit']} x={f.x} y={f.y} width="36" height="48" rx="2" fill={f.lit ? LIT : '#0e1838'} pathLength="1" />)}
-      <rect class="t" x={b.x + 12} y="246" width={b.w - 24} height="40" rx="3" fill={b.enseigne} pathLength="1" />
+  {rue.map((b, i) => (
+    <g class="rue-b" style={`--g:${(i / rue.length).toFixed(3)}`} data-commerce={b.id} data-label={b.metier.toLowerCase()}>
+      <rect class="t" style={t()} x={b.x + 2} y={b.top} width={b.w - 4} height={420 - b.top} fill={b.facade} pathLength="1" />
+      <rect class="t" style={t()} x={b.x - 2} y={b.top - 10} width={b.w + 4} height="12" fill="#0b1430" pathLength="1" />
+      {b.fen.map((f) => <rect class:list={['t', f.lit && 'lit']} style={f.lit ? tl() : t()} x={f.x} y={f.y} width="36" height="48" rx="2" fill={f.lit ? LIT : '#0e1838'} pathLength="1" />)}
+      <rect class="t" style={t()} x={b.x + 12} y="246" width={b.w - 24} height="40" rx="3" fill={b.enseigne} pathLength="1" />
       <text x={b.x + b.w / 2} y="274" text-anchor="middle" class="rue-txt">{b.metier}</text>
-      {rayures(b.x, b.w).map((rx, k) => <rect class="t" x={rx} y="292" width="22" height="26" fill={k % 2 ? '#f1ece2' : '#ff6b4a'} pathLength="1" />)}
-      <rect class="t lit" x={b.x + 20} y="330" width={b.w - 96} height="90" rx="2" fill={LIT} pathLength="1" />
-      <rect class="t" x={b.x + b.w - 66} y="330" width="46" height="90" rx="2" fill="#0e1838" pathLength="1" />
-      <rect class="t lit" x={b.x + b.w - 58} y="340" width="30" height="34" rx="2" fill={LIT} pathLength="1" />
+      {rayures(b.x, b.w).map((rx, k) => <rect class="t" style={t()} x={rx} y="292" width="22" height="26" fill={k % 2 ? '#f1ece2' : '#ff6b4a'} pathLength="1" />)}
+      <rect class="t lit" style={tl()} x={b.x + 20} y="330" width={b.w - 96} height="90" rx="2" fill={LIT} pathLength="1" />
+      <rect class="t" style={t()} x={b.x + b.w - 66} y="330" width="46" height="90" rx="2" fill="#0e1838" pathLength="1" />
+      <rect class="t lit" style={tl()} x={b.x + b.w - 58} y="340" width="30" height="34" rx="2" fill={LIT} pathLength="1" />
       <!-- Survol : cadre corail + bulle « Voir le site » (actifs seulement quand rue.ts a activé la rue) -->
       <rect class="cadre" x={b.x + 4} y={b.top - 8} width={b.w - 8} height={424 - b.top} rx="4" />
       <g class="bulle" aria-hidden="true">
@@ -46,7 +53,7 @@ const rayures = (bx: number, w: number) => Array.from({ length: Math.floor((w - 
       </g>
     </g>
   ))}
-  <rect class="t" x="0" y="420" width="1440" height="20" fill="#070d22" pathLength="1" />
+  <rect class="t" style={t()} x="0" y="420" width="1440" height="20" fill="#070d22" pathLength="1" />
 </svg>
 <style>
   .rue-txt { font-family: var(--font-serif); font-size: 26px; fill: #f1ece2; }

@@ -64,9 +64,9 @@ const jsonLd = {
     <meta name="geo.region" content="FR-06" />
     <meta name="geo.placename" content="Antibes" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
-    <!-- html.motion cache les états de départ des animations dès le premier rendu (pas de clignotement).
+    <!-- html.motion cache (html.pin : épinglages CSS sur grand écran) les états de départ des animations dès le premier rendu (pas de clignotement).
          Si motion.ts n'a pas démarré après 2,5 s (JS bloqué, erreur), la classe saute et tout s'affiche. -->
-    <script is:inline>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion')},2500)}})(document.documentElement)</script>
+    <script is:inline>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: no-preference)').matches){d.classList.add('motion');if(matchMedia('(min-width: 1024px) and (min-height: 720px)').matches&&CSS.supports('animation-timeline: view()'))d.classList.add('pin');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('motion')},2500)}})(document.documentElement)</script>
   </head>
   <body class="min-h-dvh flex flex-col">
     <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[10px] focus:bg-med focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>

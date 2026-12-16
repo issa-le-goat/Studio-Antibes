@@ -21,7 +21,9 @@ const p = r.apercu.palette;
     </div>
 
     <!-- Démo fleuriste : la page défile dans le cadre au survol -->
-    <figure data-demo data-autoscroll-host class="relative mt-12 overflow-hidden rounded-[16px] border border-ink/15 bg-card shadow-[0_24px_48px_-28px_rgba(30,26,21,0.35)]">
+    <!-- data-pin-demo : sur grand écran la démo s'épingle et sa page défile au rythme du scroll (CSS ; motion.ts mesure) -->
+    <div data-pin-demo class="mt-12">
+    <figure data-demo data-autoscroll-host class="relative overflow-hidden rounded-[16px] border border-ink/15 bg-card shadow-[0_24px_48px_-28px_rgba(30,26,21,0.35)]">
       <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
         <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
         <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 text-[12px] text-ink-3">{r.apercu.domaine}</span>
@@ -43,5 +45,6 @@ const p = r.apercu.palette;
           : <p data-demo-hint class="text-[15px] text-ink-3 max-md:hidden">Survolez pour faire défiler</p>}
       </figcaption>
     </figure>
+    </div>
   </div>
 </section>
