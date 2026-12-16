@@ -12,7 +12,7 @@
 ## v4
 - design-studio demande une pause après la direction ; enchaîné sans pause, parce que règle 1 : Issa veut le comparatif et une version déjà critiquée et corrigée.
 - unslop : « pas de parallaxe, une entrée au chargement » ; gardé le niveau 2 (règle 1, demande d'animations), mais retiré les mots à 22 % d'opacité (règle 4, contraste).
-- Lando Norris : le tracé est une signature manuscrite ; chez nous c'est la rue de Dreux (le World), pas une signature d'Issa, pour ne pas copier le geste.
+- Lando Norris : le tracé est une signature manuscrite ; chez nous c'est la rue d’Antibes (le World), pas une signature d'Issa, pour ne pas copier le geste.
 - Igloo (texte qui se décode) et Lusion (3D WebGL) : non retenus, gadget ou trop lourd pour un site de commerce consulté sur mobile.
 - imageShare : la rue et les fleurs sont des SVG role="img" ; toujours pas de photo (Issa n'en veut pas pour l'instant).
 - Horloge 0 h → 72 h : audit v2 avait retiré les « compteurs animés » décoratifs ; celui-ci est gardé car il montre la promesse (règle 1, demande d'un élément d'entrée exceptionnel).

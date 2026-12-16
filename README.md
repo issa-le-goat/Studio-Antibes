@@ -25,7 +25,7 @@ npm run test:function    # teste la fonction de commande (GitHub simulé)
 ## À compléter
 
 - [ ] **Photo** : dépose `public/images/portrait.jpg`, puis remplace `portrait.svg` par `portrait.jpg` dans `src/components/About.astro`.
-- [ ] **Tarifs** : remplace la grille provisoire de `src/data/offres.ts` par `studio-tarifs/grille-tarifaire.md`. Garde les `id` ou adapte `FORMULES` dans `netlify/functions/commande.mjs`. Mets aussi à jour le « À partir de 390 € » dans `Hero.astro`.
+- [ ] **Tarifs** : remplace la grille provisoire de `src/data/offres.ts` par `studio-tarifs/grille-tarifaire.md`. Garde les `id` ou adapte `FORMULES` dans `netlify/functions/commande.mjs`. Si le prix d'entrée change, mets aussi à jour le « dès 490 € » du Hero et de l'image de partage (`og:image:alt` dans `Base.astro`).
 - [ ] **Démo fleuriste** : copie `studio-tarifs/demo-fleuriste.html` vers `public/demos/demo-fleuriste.html`. Le bouton « Voir la démo » apparaît tout seul.
 - [ ] **Infos** : e-mail, téléphone et SIRET dans `src/data/site.ts`. Relis aussi le texte « Qui je suis » dans `About.astro`.
 - [ ] **Domaine** : quand tu l'as, change `site` dans `astro.config.mjs` et l'URL dans `public/robots.txt`.

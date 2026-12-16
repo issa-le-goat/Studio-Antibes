@@ -7,3 +7,6 @@ dist/
 !.env.example
 
 .design/shots/
+
+# graphify (graphe de connaissances local)
+graphify-out/

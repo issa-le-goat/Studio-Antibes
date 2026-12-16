@@ -1,31 +1,32 @@
-/* Design Tokens - Auto-generated */
-/* Do not edit directly - modify tokens.json instead */
+/* Design Tokens - Studio Antibes */
+/* Généré depuis tokens.json ; source de vérité : @theme de src/styles/global.css */
 
 /* === PRIMITIVES === */
 :root {
-
-}
-
-/* === SEMANTIC === */
-:root {
-  --color-primary: #059669;
-  --color-on-primary: #000000;
-  --color-secondary: #10B981;
-  --color-on-secondary: #0F172A;
-  --color-accent: #EA580C;
-  --color-on-accent: #000000;
-  --color-background: #ECFDF5;
-  --color-foreground: #064E3B;
-  --color-card: #FFFFFF;
-  --color-card-foreground: #064E3B;
-  --color-muted: #E8F1F3;
-  --color-muted-foreground: #475569;
-  --color-border: #A7F3D0;
-  --color-destructive: #DC2626;
-  --color-on-destructive: #FFFFFF;
-  --color-ring: #059669;
-  --font-heading: Inter, sans-serif;
-  --font-body: Inter, sans-serif;
+  --color-paper: #F5F0E6;
+  --color-card: #FBF8F2;
+  --color-raised: #EBE4D6;
+  --color-ink: #1E1A15;
+  --color-ink-2: #574E43;
+  --color-ink-3: #6E6457;
+  --color-line: rgb(30 26 21 / 0.1);
+  --color-night: #0B1430;
+  --color-night-2: #070D22;
+  --color-night-3: #131D3D;
+  --color-mist: #AAB4CC;
+  --color-slate: #18222F;
+  --color-chalk: #F1ECE2;
+  --color-chalk-2: #B3B9C2;
+  --color-med: #0B3D91;
+  --color-med-dark: #072A66;
+  --color-med-soft: #E6EBF3;
+  --color-coral: #FF6B4A;
+  --color-coral-hi: #FF8A6E;
+  --color-coral-ink: #A8361C;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -35,7 +36,25 @@
   --space-3xl: 64px;
 }
 
-/* === COMPONENTS === */
+/* === SEMANTIC === */
 :root {
-
+  --color-primary: var(--color-med);
+  --color-on-primary: var(--color-paper);
+  --color-accent: var(--color-coral);
+  --color-on-accent: var(--color-night);
+  --color-accent-hover: var(--color-coral-hi);
+  --color-accent-text: var(--color-coral-ink);
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-card-foreground: var(--color-ink);
+  --color-muted: var(--color-raised);
+  --color-muted-foreground: var(--color-ink-3);
+  --color-border: var(--color-line);
+  --color-ring: var(--color-med);
+  --color-dark-background: var(--color-night);
+  --color-dark-foreground: var(--color-mist);
+  --color-board-background: var(--color-slate);
+  --color-board-foreground: var(--color-chalk);
+  --font-heading: var(--font-serif);
+  --font-body: var(--font-sans);
 }

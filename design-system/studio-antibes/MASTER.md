@@ -20,37 +20,44 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ### Color Palette
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#059669` | `--color-primary` |
-| On Primary | `#000000` | `--color-on-primary` |
-| Secondary | `#10B981` | `--color-secondary` |
-| On Secondary | `#0F172A` | `--color-on-secondary` |
-| Accent/CTA | `#EA580C` | `--color-accent` |
-| On Accent/CTA | `#000000` | `--color-on-accent` |
-| Background | `#ECFDF5` | `--color-background` |
-| Foreground | `#064E3B` | `--color-foreground` |
-| Card | `#FFFFFF` | `--color-card` |
-| Card Foreground | `#064E3B` | `--color-card-foreground` |
-| Muted | `#E8F1F3` | `--color-muted` |
-| Muted Foreground | `#475569` | `--color-muted-foreground` |
-| Border | `#A7F3D0` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#059669` | `--color-ring` |
+> Source de vérité : le bloc `@theme` de `src/styles/global.css`. La palette générée par ui-ux-pro-max (vert `#059669` + orange `#EA580C`, Inter) a été rejetée, voir `.design/decisions.md` : on garde la marque d'Issa.
 
-**Color Notes:** Location green + action orange [Accent adjusted from #F97316]
+| Rôle | Hex | CSS Variable |
+|------|-----|--------------|
+| Page (papier sable) | `#F5F0E6` | `--color-paper` |
+| Carte | `#FBF8F2` | `--color-card` |
+| Surface relevée / survol secondaire | `#EBE4D6` | `--color-raised` |
+| Texte | `#1E1A15` | `--color-ink` |
+| Texte secondaire | `#574E43` | `--color-ink-2` |
+| Texte atténué | `#6E6457` | `--color-ink-3` |
+| Bordure | `rgb(30 26 21 / 0.1)` | `--color-line` |
+| Bleu Méditerranée (liens, chiffres clés, focus) | `#0B3D91` | `--color-med` |
+| Bleu Méditerranée foncé | `#072A66` | `--color-med-dark` |
+| Bleu Méditerranée doux | `#E6EBF3` | `--color-med-soft` |
+| Corail (bouton d'action principal uniquement) | `#FF6B4A` | `--color-coral` |
+| Corail survol | `#FF8A6E` | `--color-coral-hi` |
+| Corail texte (lisible sur sable) | `#A8361C` | `--color-coral-ink` |
+| Bleu nuit (section sombre, texte sur corail) | `#0B1430` | `--color-night` |
+| Bleu nuit 2 | `#070D22` | `--color-night-2` |
+| Bleu nuit 3 | `#131D3D` | `--color-night-3` |
+| Brume (texte sur bleu nuit) | `#AAB4CC` | `--color-mist` |
+| Ardoise (section tarifs) | `#18222F` | `--color-slate` |
+| Craie (texte sur ardoise, 14:1) | `#F1ECE2` | `--color-chalk` |
+| Craie atténuée (8:1) | `#B3B9C2` | `--color-chalk-2` |
+
+**Color Notes:** Aplats pleine section : sable, bleu Méditerranée, ardoise, corail, bleu nuit. Le corail est réservé au bouton d'action principal (texte bleu nuit dessus, 6,6:1). Une seule section sombre (contact + pied de page). L'ardoise porte les tarifs.
 
 ### Typography
 
-- **Heading Font:** Inter
-- **Body Font:** Inter
-- **Mood:** spatial, legible, glass, system, clean, neutral
-- **Google Fonts:** [Inter + Inter](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap)
+- **Heading Font:** Instrument Serif 400 (`--font-serif`, secours calé sur Times New Roman)
+- **Body Font:** Instrument Sans Variable (`--font-sans`)
+- **Mood:** commerçant, ardoise, éditorial, chaleureux
+- **Source:** auto-hébergées via fontsource (pas de Google Fonts)
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/instrument-serif/400.css';
 ```
 
 ### Spacing Variables
@@ -85,29 +92,29 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #EA580C;
-  color: #000000;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
+  background: #FF6B4A;          /* --color-coral */
+  color: #0B1430;               /* --color-night, 6,6:1 */
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  /* aplat #FF8A6E (--color-coral-hi) qui balaie de gauche à droite */
+  background-image: linear-gradient(#FF8A6E 0 0);
 }
 
 /* Secondary Button */
 .btn-secondary {
-  background: transparent;
-  color: #064E3B;
-  border: 2px solid #059669;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
+  background: #FBF8F2;          /* --color-card */
+  color: #1E1A15;               /* --color-ink */
+  border: 1px solid rgb(30 26 21 / 0.15);
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 ```
@@ -116,7 +123,7 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 ```css
 .card {
-  background: #ECFDF5;
+  background: #FBF8F2;          /* --color-card */
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -135,16 +142,15 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid rgb(30 26 21 / 0.1);  /* --color-line */
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
-.input:focus {
-  border-color: #059669;
-  outline: none;
-  box-shadow: 0 0 0 3px #05966920;
+.input:focus-visible {
+  outline: 2px solid #0B3D91;   /* --color-med (corail sur fond sombre) */
+  outline-offset: 3px;
 }
 ```
 

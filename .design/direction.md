@@ -1,8 +1,8 @@
 # Direction v2
 
-- **Product** : Issa, développeur à Dreux, livre en 72 h le site d'un commerce de quartier, à prix affiché.
+- **Product** : Issa, développeur à Antibes, livre en 72 h le site d'un commerce de quartier, à prix affiché.
 - **Character** : franc, local, soigné.
-- **World** : la rue commerçante de Dreux. Enseignes peintes, ardoises de prix à la craie, étiquettes de prix à œillet, bons de commande. Le sable des murs, le bleu des enseignes, le corail d'un store.
+- **World** : la rue commerçante d’Antibes. Enseignes peintes, ardoises de prix à la craie, étiquettes de prix à œillet, bons de commande. Le sable des murs, le bleu des enseignes, le corail d'un store.
 - **Moments** :
   1. Le Hero : « Votre site pro en 72 h » d'un bord à l'autre, et la maquette d'une boulangerie qui déborde sur la section suivante.
   2. Les Offres : la section entière est une ardoise, prix et contenu écrits dessus.
@@ -29,7 +29,7 @@ Product, Character, World inchangés (v2). Ce qui change : on emprunte un princi
 
 | Site primé | Principe emprunté | Où, chez nous |
 |---|---|---|
-| Lando Norris, Awwwards Site of the Year 2025 (OFF+BRAND) | un trait qui se dessine au scroll, puis la couleur arrive ; une petite carte d'info vivante posée dans un coin (« Next race ») | la rue de Dreux la nuit, dessinée au trait puis allumée vitrine par vitrine (Contact) ; la carte « Contenus envoyés aujourd'hui ? » avec les vraies dates de maquette et de mise en ligne (Hero) |
+| Lando Norris, Awwwards Site of the Year 2025 (OFF+BRAND) | un trait qui se dessine au scroll, puis la couleur arrive ; une petite carte d'info vivante posée dans un coin (« Next race ») | la rue d’Antibes la nuit, dessinée au trait puis allumée vitrine par vitrine (Contact) ; la carte « Contenus envoyés aujourd'hui ? » avec les vraies dates de maquette et de mise en ligne (Hero) |
 | Floema, Site of the Month mai 2026 (Bürocratik) | les images se dévoilent par tranches verticales décalées | la maquette du Hero et la démo fleuriste |
 | Locomotive / Lusion | un seul objet riche par écran, beaucoup d'air autour, typo géante | « 72 h » géant aussi sur mobile ; fiche et titre côte à côte dans Qui je suis |
 

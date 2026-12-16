@@ -1,7 +1,7 @@
 # Brief — redesign v2 (branche redesign/v2, depuis main)
 
-- **Produit** : site vitrine d'Issa, étudiant développeur à Dreux, qui vend des sites clés en main aux commerçants et artisans. Essentiel 490 €, Vitrine 790 €, Premium 1 490 € ; suivi 39 ou 69 €/mois. Maquette 48 h et mise en ligne 72 h après acompte et contenus (Premium : 7 jours).
-- **Public** : boulangers, fleuristes, coiffeurs, plombiers, restaurateurs du Drouais. Peu technophiles, sur mobile, veulent un prix et un délai clairs.
+- **Produit** : site vitrine d'Issa, étudiant développeur à Antibes, qui vend des sites clés en main aux commerçants et artisans. Essentiel 490 €, Vitrine 790 €, Premium 1 490 € ; suivi 39 ou 69 €/mois. Maquette 48 h et mise en ligne 72 h après acompte et contenus (Premium : 7 jours).
+- **Public** : boulangers, fleuristes, coiffeurs, plombiers, restaurateurs d’Antibes et de la Côte d’Azur. Peu technophiles, sur mobile, veulent un prix et un délai clairs.
 - **Pages** : accueil (Hero, Qui je suis, Offres, Réalisations, Méthode, FAQ, Contact), /commander (6 étapes), /merci, mentions légales, confidentialité.
 - **Stack** : Astro 7, Tailwind 4, polices fontsource. Netlify + Function /api/commande. CSP par hash, en-têtes de sécurité.
 - **Contraintes** : garder contenu, ordre des sections, tarifs, formulaire et logique ; Lighthouse > 90 ; 375 px ; AA ; prefers-reduced-motion ; français.
