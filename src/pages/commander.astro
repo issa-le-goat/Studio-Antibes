@@ -42,7 +42,7 @@ const styles = [
         <div class="grid gap-5 sm:grid-cols-2">
           <label class="field"><span>Votre nom *</span><input class="input" name="nom" required autocomplete="name" maxlength="100" placeholder="Marie Dupont" /></label>
           <label class="field"><span>Nom du commerce *</span><input class="input" name="commerce" required autocomplete="organization" maxlength="100" placeholder="Boulangerie du Centre" /></label>
-          <label class="field"><span>Téléphone *</span><input class="input" name="telephone" type="tel" required autocomplete="tel" pattern="[0-9 +().\-]{10,20}" placeholder="06 12 34 56 78" /></label>
+          <label class="field"><span>Téléphone *</span><input class="input" name="telephone" type="tel" required autocomplete="tel" pattern="[0-9 +\(\)\.\-]{10,20}" placeholder="06 12 34 56 78" /></label>
           <label class="field"><span>E-mail *</span><input class="input" name="email" type="email" required autocomplete="email" maxlength="150" placeholder="marie@exemple.fr" /></label>
         </div>
       </fieldset>
