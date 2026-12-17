@@ -33,19 +33,12 @@ npm run test:function    # teste la fonction de commande (GitHub simulé)
 ## Mise en ligne, pas à pas
 
 ### 1. Créer le dépôt privé des commandes
-1. Sur GitHub : **New repository**, nom `studio-commandes`, **Private**, coche **Add a README** (le dépôt ne doit pas être vide).
-2. Envoie le dossier `../studio-commandes` dedans :
-   ```bash
-   cd ../studio-commandes
-   git init -b main && git add . && git commit -m "Template et CLAUDE.md"
-   git remote add origin https://github.com/<toi>/studio-commandes.git
-   git pull origin main --allow-unrelated-histories --no-edit && git push -u origin main
-   ```
-3. **Issues → Labels** : crée les labels `commande` et `en-cours`.
+Les commandes arrivent dans le dépôt privé `studio-antibes-production` (il ne doit pas être vide).
+Dans ce dépôt, **Issues → Labels** : crée les labels `commande` et `en-cours`.
 
 ### 2. Créer le jeton GitHub (fine-grained)
 GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**
-- Repository access : **Only select repositories** → `studio-commandes`
+- Repository access : **Only select repositories** → `studio-antibes-production`
 - Permissions : **Contents : Read and write**, **Issues : Read and write** (Metadata en lecture est ajouté d'office)
 - Expiration : 1 an (note la date de renouvellement)
 
@@ -66,9 +59,9 @@ git remote add origin https://github.com/<toi>/studio-antibes.git && git push -u
    |---|---|
    | `GITHUB_TOKEN` | le jeton de l'étape 2 (coche « Contains secret values ») |
    | `GITHUB_OWNER` | ton pseudo GitHub |
-   | `GITHUB_REPO` | `studio-commandes` |
+   | `GITHUB_REPO` | `studio-antibes-production` |
 3. **Site configuration → Site details → Change site name** → `studio-antibes` (si le nom est libre ; sinon, adapte l'URL dans `astro.config.mjs`).
-4. Relance un déploiement, puis passe une commande de test sur `/commander` : une issue doit apparaître dans `studio-commandes`.
+4. Relance un déploiement, puis passe une commande de test sur `/commander` : une issue doit apparaître dans `studio-antibes-production`.
 
 ### 5. E-mail de confirmation au client (optionnel)
 1. Crée un compte sur resend.com (gratuit jusqu'à 3 000 e-mails par mois) et vérifie ton domaine. Il faut un nom de domaine : sans domaine, Resend n'envoie qu'à ta propre adresse.

@@ -10,3 +10,9 @@ dist/
 
 # graphify (graphe de connaissances local)
 graphify-out/
+
+# notes de design internes (hors dépôt public)
+.design/
+design-system/
+.claude/
+CLAUDE.md

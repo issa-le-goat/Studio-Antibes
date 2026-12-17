@@ -1,7 +1,7 @@
 // Netlify Function : reçoit le formulaire de commande, envoie les fichiers dans
 // le dépôt privé GitHub (un seul commit) et crée une issue « [Commande] ... ».
 // Variables d'environnement (Netlify > Site configuration > Environment variables) :
-//   GITHUB_TOKEN (obligatoire), GITHUB_OWNER (obligatoire), GITHUB_REPO (défaut : studio-commandes)
+//   GITHUB_TOKEN (obligatoire), GITHUB_OWNER (obligatoire), GITHUB_REPO (défaut : studio-antibes-production)
 //   RESEND_API_KEY + MAIL_FROM (optionnels, pour l'e-mail de confirmation)
 
 export const config = { path: '/api/commande' };
@@ -265,7 +265,7 @@ export default async (req) => {
   }
   const alertes = detectInjection(f);
 
-  const { GITHUB_TOKEN, GITHUB_OWNER, GITHUB_REPO = 'studio-commandes' } = process.env;
+  const { GITHUB_TOKEN, GITHUB_OWNER, GITHUB_REPO = 'studio-antibes-production' } = process.env;
   if (!GITHUB_TOKEN || !GITHUB_OWNER) {
     console.error('GITHUB_TOKEN ou GITHUB_OWNER manquant');
     return json(500, { ok: false, error: 'Service momentanément indisponible.' });

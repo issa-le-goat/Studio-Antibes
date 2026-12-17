@@ -8,7 +8,7 @@ globalThis.fetch = async (url, opts = {}) => {
   const u = String(url).replace('https://api.github.com', ''); const m = opts.method ?? 'GET';
   calls.push({ m, u, body: opts.body && JSON.parse(opts.body) });
   const ok = (b) => new Response(JSON.stringify(b), { status: 200 });
-  if (u === '/repos/moi/studio-commandes') return ok({ default_branch: 'main' });
+  if (u === '/repos/moi/studio-antibes-production') return ok({ default_branch: 'main' });
   if (u.includes('/contents/')) return new Response('', { status: 404 });
   if (u.endsWith('/git/ref/heads/main')) return ok({ object: { sha: 'c0' } });
   if (u.includes('/git/commits/')) return ok({ tree: { sha: 't0' } });
