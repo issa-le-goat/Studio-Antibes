@@ -7,21 +7,39 @@ import { studio } from '../data/site';
 import { offres } from '../data/offres';
 import serifNormal from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 
-interface Props { title?: string; description?: string; noindex?: boolean; stickyCta?: boolean }
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  stickyCta?: boolean;
+  /** Nom de la page dans le fil d'Ariane (données structurées). Absent = accueil. */
+  breadcrumb?: string;
+  /** Blocs Schema.org propres à la page (FAQPage…), ajoutés au graphe commun. */
+  schema?: Record<string, unknown>[];
+}
 const {
   title = `${studio.nom} – Création de site internet à Antibes en 72 h`,
-  description = 'Studio web à Antibes (Alpes-Maritimes) : sites internet professionnels pour commerçants et artisans, livrés en 72 h. Tarifs clairs, référencement local inclus.',
+  description = 'Studio web à Antibes : sites internet pour commerçants et artisans, livrés en 72 h. Tarifs clairs, référencement local Google inclus.',
   noindex = false,
   stickyCta = true,
+  breadcrumb,
+  schema = [],
 } = Astro.props;
+const siteUrl = Astro.site!.toString();
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const jsonLd = {
-  '@context': 'https://schema.org',
+const ogImage = new URL('/og.png', Astro.site);
+const ogImageAlt = 'Studio Antibes : votre site pro en 72 h, dès 490 €, pour les commerçants et artisans d’Antibes et de la Côte d’Azur';
+const businessId = `${siteUrl}#studio`;
+const business = {
   '@type': 'ProfessionalService',
+  '@id': businessId,
   name: studio.nom,
-  description,
-  url: Astro.site?.toString(),
+  description: 'Studio web à Antibes (Alpes-Maritimes) : sites internet professionnels pour commerçants et artisans, livrés en 72 h.',
+  url: siteUrl,
+  image: ogImage.toString(),
+  logo: new URL('/favicon.svg', Astro.site).toString(),
   email: studio.email,
+  ...(studio.profils.length && { sameAs: studio.profils }),
   ...(studio.telephone && { telephone: studio.telephone }),
   address: { '@type': 'PostalAddress', addressLocality: studio.ville, postalCode: studio.codePostal, addressRegion: 'Provence-Alpes-Côte d’Azur', addressCountry: 'FR' },
   areaServed: [{ '@type': 'City', name: 'Antibes' }, { '@type': 'AdministrativeArea', name: 'Alpes-Maritimes' }],
@@ -38,6 +56,25 @@ const jsonLd = {
     })),
   },
 };
+const website = {
+  '@type': 'WebSite',
+  '@id': `${siteUrl}#site`,
+  url: siteUrl,
+  name: studio.nom,
+  inLanguage: 'fr-FR',
+  publisher: { '@id': businessId },
+};
+const fil = breadcrumb && {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+    { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical.toString() },
+  ],
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [business, website, ...(fil ? [fil] : []), ...schema],
+};
 ---
 <!doctype html>
 <html lang="fr">
@@ -47,20 +84,29 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    {studio.googleSiteVerification && <meta name="google-site-verification" content={studio.googleSiteVerification} />}
+    {studio.bingSiteVerification && <meta name="msvalidate.01" content={studio.bingSiteVerification} />}
     <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0b3d91" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={studio.nom} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Studio Antibes : votre site pro en 72 h, dès 490 €, pour les commerçants et artisans d’Antibes et de la Côte d’Azur" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta name="geo.region" content="FR-06" />
     <meta name="geo.placename" content="Antibes" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
@@ -75,7 +121,7 @@ const jsonLd = {
     <Footer />
     {stickyCta && (
       <div data-sticky-cta data-show="false" class="sticky-cta fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-        <a href="/commander" class="btn-primary w-full">Commander mon site <Icon name="arrow" class="arrow" /></a>
+        <a href="/commander/" class="btn-primary w-full">Commander mon site <Icon name="arrow" class="arrow" /></a>
       </div>
     )}
     <script>

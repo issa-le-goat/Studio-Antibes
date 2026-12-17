@@ -20,12 +20,12 @@ const liens = [
       {liens.map((l) => <li><a class="link hover:text-white" href={l.href}>{l.label}</a></li>)}
     </ul>
     <div class="flex items-center gap-2">
-      <a href="/commander" class="btn-primary !h-10 !px-5 text-[15px] max-md:hidden">Commander</a>
+      <a href="/commander/" class="btn-primary !h-10 !px-5 text-[15px] max-md:hidden">Commander</a>
       <details class="relative md:hidden">
         <summary class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-[10px] text-white hover:bg-white/10" aria-label="Menu"><Icon name="menu" /></summary>
         <ul class="absolute right-0 mt-2 w-56 rounded-[14px] border border-line bg-card p-1.5 text-ink shadow-[0_8px_24px_rgba(30,26,21,0.16)]">
           {liens.map((l) => <li><a class="block rounded-[10px] px-3 py-3 hover:bg-raised" href={l.href}>{l.label}</a></li>)}
-          <li><a class="mt-1 block rounded-[10px] bg-coral px-3 py-3 font-medium text-night" href="/commander">Commander mon site</a></li>
+          <li><a class="mt-1 block rounded-[10px] bg-coral px-3 py-3 font-medium text-night" href="/commander/">Commander mon site</a></li>
         </ul>
       </details>
     </div>

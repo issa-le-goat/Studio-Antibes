@@ -13,7 +13,7 @@ const styles = [
   { id: 'artisanal', label: 'Artisanal', detail: 'Matières, savoir-faire, authentique' },
 ];
 ---
-<Base stickyCta={false} title={`Commander mon site – ${studio.nom}`} description="Commandez votre site internet en 5 minutes : maquette en 48 h et mise en ligne en 72 h après réception de vos contenus. Studio web à Antibes.">
+<Base stickyCta={false} breadcrumb="Commander mon site" title={`Commander mon site – ${studio.nom}`} description="Commandez votre site internet en 5 minutes : maquette en 48 h et mise en ligne en 72 h après réception de vos contenus. Studio web à Antibes.">
   <section class="mx-auto max-w-3xl px-6 py-12 md:py-20">
     <p class="tag text-ink-2">Bon de commande · <span id="bon-date">Studio Antibes</span></p>
     <h1 class="mt-5 text-6xl leading-[0.95] md:text-7xl">Commander mon site</h1>
@@ -155,7 +155,7 @@ const styles = [
         <label class="field"><span>Autre chose à ajouter ?</span><textarea class="input min-h-24" name="remarques" maxlength="3000" placeholder="Nom de domaine déjà acheté, réseaux sociaux, contraintes…"></textarea></label>
         <label class="flex gap-3 rounded-xl border border-line bg-paper p-4 text-sm text-ink-2">
           <input type="checkbox" name="rgpd" value="oui" required class="mt-0.5 h-5 w-5 shrink-0 accent-med" />
-          <span>J’accepte que {studio.nom} utilise ces informations pour traiter ma commande et me recontacter. Mes données ne sont ni revendues ni utilisées pour de la publicité. <a href="/confidentialite" target="_blank" class="underline">En savoir plus</a> *</span>
+          <span>J’accepte que {studio.nom} utilise ces informations pour traiter ma commande et me recontacter. Mes données ne sont ni revendues ni utilisées pour de la publicité. <a href="/confidentialite/" target="_blank" class="underline">En savoir plus</a> *</span>
         </label>
         <p class="text-sm text-ink-3">Envoyer ce formulaire ne vous engage à rien : je vous rappelle pour valider le devis avant tout paiement.</p>
       </fieldset>

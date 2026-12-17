@@ -3,7 +3,7 @@ import { studio } from '../data/site';
 const annee = new Date().getFullYear();
 ---
 <footer class="border-t border-white/10 bg-night-2 pb-24 text-sm text-mist md:pb-0">
-  <div class="wrap grid gap-8 py-14 md:grid-cols-3">
+  <div class="wrap grid gap-8 py-14 md:grid-cols-4">
     <div>
       <p class="font-serif text-2xl text-white">{studio.nom}</p>
       <p class="mt-2">{studio.baseline}. Basé à {studio.ville}, {studio.departement}.</p>
@@ -14,12 +14,21 @@ const annee = new Date().getFullYear();
       {studio.telephone && <p><a class="link hover:text-white" href={`tel:${studio.telephone.replace(/\s/g, '')}`}>{studio.telephone}</a></p>}
       <p>{studio.ville} ({studio.codePostal})</p>
     </div>
+    <nav aria-label="Le studio">
+      <p class="font-medium text-white">Le studio</p>
+      <ul class="mt-2 space-y-1">
+        <li><a class="link hover:text-white" href="/#offres">Tarifs des sites internet</a></li>
+        <li><a class="link hover:text-white" href="/#realisations">Exemples de sites réalisés</a></li>
+        <li><a class="link hover:text-white" href="/#methode">Méthode de création en 72 h</a></li>
+        <li><a class="link hover:text-white" href="/#faq">Questions fréquentes</a></li>
+      </ul>
+    </nav>
     <div>
       <p class="font-medium text-white">Infos</p>
       <ul class="mt-2 space-y-1">
-        <li><a class="link hover:text-white" href="/commander">Commander un site</a></li>
-        <li><a class="link hover:text-white" href="/mentions-legales">Mentions légales</a></li>
-        <li><a class="link hover:text-white" href="/confidentialite">Confidentialité (RGPD)</a></li>
+        <li><a class="link hover:text-white" href="/commander/">Commander un site</a></li>
+        <li><a class="link hover:text-white" href="/mentions-legales/">Mentions légales</a></li>
+        <li><a class="link hover:text-white" href="/confidentialite/">Confidentialité (RGPD)</a></li>
       </ul>
     </div>
   </div>

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // À changer quand tu auras ton nom de domaine.
 export default defineConfig({
   site: 'https://studio-antibes.netlify.app',
-  integrations: [sitemap({ filter: (p) => !p.includes('/merci') })],
+  integrations: [sitemap({ filter: (p) => !p.includes('/merci'), lastmod: new Date() })], // lastmod = date du build
   build: { inlineStylesheets: 'always' }, // CSS dans la page : aucun fichier bloquant
   // Content-Security-Policy : Astro calcule l'empreinte (hash) de chaque script et style
   // de la page et l'écrit dans une balise <meta>. Un script injecté n'a pas d'empreinte

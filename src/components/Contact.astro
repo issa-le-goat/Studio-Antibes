@@ -11,7 +11,7 @@ import { studio } from '../data/site';
     <div class="mt-12 flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
       <p class="max-w-md text-xl text-mist">Remplissez le bon de commande, je vous rappelle dans la journée.</p>
       <div class="flex flex-wrap gap-3">
-        <a href="/commander" class="btn-primary h-14 px-8 text-lg">Commander mon site <Icon name="arrow" class="arrow" /></a>
+        <a href="/commander/" class="btn-primary h-14 px-8 text-lg">Commander mon site <Icon name="arrow" class="arrow" /></a>
         {studio.telephone
           ? <a href={`tel:${studio.telephone.replace(/\s/g, '')}`} class="btn-ghost h-14 px-7"><Icon name="phone" /> {studio.telephone}</a>
           : <a href={`mailto:${studio.email}`} class="btn-ghost h-14 px-7">{studio.email}</a>}
