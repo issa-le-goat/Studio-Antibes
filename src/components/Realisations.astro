@@ -1,50 +1,46 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-import Icon from './Icon.astro';
 import Fleuriste from './demos/Fleuriste.astro';
-import { realisations } from '../data/realisations';
-
-const r = realisations[0];
-const existe = r?.fichierDemo ? fs.existsSync(path.join(process.cwd(), 'public', r.fichierDemo)) : false;
-const href = r?.lien ?? (existe ? `/${r.fichierDemo}` : undefined);
-const p = r.apercu.palette;
+// Réponses d'un fleuriste fictif : mêmes questions que le formulaire (src/pages/commander.astro)
+const reponses = [
+  { q: 'Nom du commerce', r: 'Atelier Pivoine' },
+  { q: 'Décrivez votre commerce en quelques phrases', r: 'Fleuriste à Antibes. Mes clients prennent surtout un bouquet le vendredi, en rentrant du travail.' },
+  { q: 'L’ambiance recherchée', r: 'Coloré' },
+  { q: 'Autre chose à ajouter ?', r: 'Les prix en grand, et l’heure de fermeture tout en haut.' },
+];
+const couleurs = [{ nom: 'Vert', hex: '#12382b' }, { nom: 'Jaune', hex: '#f6c945' }];
 ---
 <section id="realisations" class="scroll-mt-16 bg-raised">
   <div class="section">
-    <div class="grid items-end gap-6 md:grid-cols-[1fr_1fr]">
-      <div>
-        <p data-reveal class="tag text-ink-2">Réalisations</p>
-        <h2 data-reveal-lines class="h2-size mt-6">Ce que je construis</h2>
-      </div>
-      <p class="max-w-md text-ink-2">Boulangerie, fleuriste, coiffeur, plombier, restaurant, garage : un site pensé pour votre métier, avec l’appel en un clic et les horaires bien visibles.</p>
-    </div>
+    <p data-reveal class="tag text-ink-2">Réalisations</p>
+    <h2 data-reveal-lines class="h2-size mt-6 max-w-[26ch]">Ce qu’un fleuriste répond, <span class="whitespace-nowrap">ce qu’il obtient</span></h2>
 
-    <!-- Démo fleuriste : la page défile dans le cadre au survol -->
-    <!-- data-pin-demo : sur grand écran la démo s'épingle et sa page défile au rythme du scroll (CSS ; motion.ts mesure) -->
-    <div data-pin-demo class="mt-12">
-    <figure data-demo data-autoscroll-host class="relative overflow-hidden rounded-[16px] border border-ink/15 bg-card shadow-[0_24px_48px_-28px_rgba(30,26,21,0.35)]">
-      <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
-        <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
-        <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 text-[12px] text-ink-3">{r.apercu.domaine}</span>
+    <div class="mt-12 grid items-start gap-8 md:grid-cols-[1fr_1.35fr] md:gap-12">
+      <!-- À gauche, le formulaire rempli : il reste en vue pendant que le site défile à droite -->
+      <div class="rounded-[6px] border border-ink/15 border-t-4 border-t-med bg-card p-6 shadow-[0_12px_28px_-18px_rgba(30,26,21,0.35)] md:sticky md:top-24 md:p-8">
+        <h3 class="font-serif text-3xl font-normal">Ses réponses</h3>
+        <dl class="mt-5">
+          {reponses.map(({ q, r }) => (
+            <div class="border-b border-line py-4"><dt class="text-[15px] text-ink-2">{q}</dt><dd class="mt-1 text-lg leading-snug font-medium">{r}</dd></div>
+          ))}
+          <div class="pt-4">
+            <dt class="text-[15px] text-ink-2">Vos couleurs</dt>
+            <dd class="mt-2 flex gap-5 text-lg font-medium">{couleurs.map((c) => <span class="flex items-center gap-2"><span class="h-8 w-8 rounded-lg border border-ink/15" style={`background:${c.hex}`} aria-hidden="true"></span>{c.nom}</span>)}</dd>
+          </div>
+        </dl>
       </div>
-      <div role="img" aria-label="Aperçu du site de démonstration d’un fleuriste d’Antibes" class="h-[460px] overflow-hidden [--vp:460px] md:h-[600px] md:[--vp:600px]" style={`background:${p.fond};color:${p.texte}`}>
-        <div class="autoscroll-page" aria-hidden="true">
-          <Fleuriste />
+
+      <figure>
+        <div class="overflow-hidden rounded-[16px] border border-ink/15 bg-card shadow-[0_24px_48px_-28px_rgba(30,26,21,0.35)]">
+          <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span><span class="h-2.5 w-2.5 rounded-full bg-ink/15"></span>
+            <span class="ml-2 flex-1 truncate rounded-md bg-raised px-3 py-1 text-[12px] text-ink-3">fleuriste-exemple.fr</span>
+          </div>
+          <div role="img" aria-label="Le site obtenu : fond vert profond, grandes lettres, bouquets listés avec leur prix en grand en jaune, heure de fermeture en haut de page" class="overflow-hidden max-md:h-[600px] max-md:[content-visibility:auto]">
+            <div aria-hidden="true"><Fleuriste /></div>
+          </div>
         </div>
-      </div>
-      <span class="slices" data-slices aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span data-demo-bar class="absolute inset-x-0 z-10 h-[3px] origin-left scale-x-0 bg-med motion-reduce:hidden" aria-hidden="true"></span>
-      <figcaption class="relative flex flex-wrap items-end justify-between gap-4 border-t border-line bg-card px-5 py-5 md:px-6">
-        <div>
-          <p class="text-xl font-medium">{r.titre} <span class="ml-2 text-base font-normal text-ink-3">{r.type}</span></p>
-          <p class="mt-1 text-ink-2">{r.description}</p>
-        </div>
-        {href
-          ? <a href={href} target="_blank" rel="noopener" class="link-arrow inline-flex items-center gap-2 font-medium text-med">Voir la démo <Icon name="arrow" class="arrow" /></a>
-          : <p data-demo-hint class="text-[15px] text-ink-3 max-md:hidden">Survolez pour faire défiler</p>}
-      </figcaption>
-    </figure>
+        <figcaption class="mt-4 text-[15px] text-ink-2">Commerce fictif, créé pour montrer ma façon de travailler.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
