@@ -19,7 +19,7 @@ interface Props {
 }
 const {
   title = `${studio.nom} – Création de site internet à Antibes en 72 h`,
-  description = 'Studio web à Antibes : sites internet pour commerçants et artisans, livrés en 72 h. Tarifs clairs, référencement local Google inclus.',
+  description = 'Trois Matins, studio web à Antibes : sites internet pour commerçants et artisans, livrés en 72 h. Tarifs clairs, référencement local Google inclus.',
   noindex = false,
   stickyCta = true,
   breadcrumb,
@@ -28,13 +28,13 @@ const {
 const siteUrl = Astro.site!.toString();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
-const ogImageAlt = 'Studio Antibes : votre site pro en 72 h, dès 490 €, pour les commerçants et artisans d’Antibes et de la Côte d’Azur';
+const ogImageAlt = 'Trois Matins : votre site pro en 72 h, dès 490 €, pour les commerçants et artisans d’Antibes et de la Côte d’Azur';
 const businessId = `${siteUrl}#studio`;
 const business = {
   '@type': 'ProfessionalService',
   '@id': businessId,
   name: studio.nom,
-  description: 'Studio web à Antibes (Alpes-Maritimes) : sites internet professionnels pour commerçants et artisans, livrés en 72 h.',
+  description: 'Trois Matins, studio web à Antibes (Alpes-Maritimes) : sites internet professionnels pour commerçants et artisans, livrés en 72 h.',
   url: siteUrl,
   image: ogImage.toString(),
   logo: new URL('/favicon.svg', Astro.site).toString(),
@@ -89,6 +89,8 @@ const jsonLd = {
     {studio.bingSiteVerification && <meta name="msvalidate.01" content={studio.bingSiteVerification} />}
     <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0b3d91" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />

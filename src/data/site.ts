@@ -1,6 +1,6 @@
 // Infos générales du studio : modifie-les ici, elles sont reprises partout.
 export const studio = {
-  nom: 'Studio Antibes',
+  nom: 'Trois Matins',
   baseline: 'Sites web pour commerçants et artisans d’Antibes',
   ville: 'Antibes',
   departement: 'Alpes-Maritimes',

@@ -9,19 +9,19 @@ const liens = [
   { href: '/#faq', label: 'FAQ' },
 ];
 ---
-<!-- L'enseigne : bandeau bleu peint, nom en serif -->
+<!-- L'enseigne : bandeau bleu peint, logo blanc et corail -->
 <header class="sticky top-0 z-40 bg-med text-white">
   <nav class="wrap flex h-16 items-center justify-between gap-4" aria-label="Navigation principale">
-    <a href="/" class="flex shrink-0 items-baseline gap-3 whitespace-nowrap">
-      <span class="font-serif text-[28px] leading-none">{studio.nom}</span>
+    <a href="/" class="flex shrink-0 items-center gap-3 whitespace-nowrap">
+      <img src="/images/logo-trois-matins.svg" alt={studio.nom} width="1175" height="186" class="h-8 w-auto lg:h-9" />
       <span class="hidden text-sm text-white/70 lg:inline">Sites web · {studio.ville}</span>
     </a>
-    <ul class="hidden items-center gap-7 text-[15px] text-white/80 md:flex">
+    <ul class="hidden items-center gap-7 text-[15px] text-white/80 lg:flex">
       {liens.map((l) => <li><a class="link hover:text-white" href={l.href}>{l.label}</a></li>)}
     </ul>
     <div class="flex items-center gap-2">
       <a href="/commander/" class="btn-primary !h-10 !px-5 text-[15px] max-md:hidden">Commander</a>
-      <details class="relative md:hidden">
+      <details class="relative lg:hidden">
         <summary class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-[10px] text-white hover:bg-white/10" aria-label="Menu"><Icon name="menu" /></summary>
         <ul class="absolute right-0 mt-2 w-56 rounded-[14px] border border-line bg-card p-1.5 text-ink shadow-[0_8px_24px_rgba(30,26,21,0.16)]">
           {liens.map((l) => <li><a class="block rounded-[10px] px-3 py-3 hover:bg-raised" href={l.href}>{l.label}</a></li>)}

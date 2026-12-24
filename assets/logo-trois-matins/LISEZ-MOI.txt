@@ -1,0 +1,13 @@
+LOGO TROIS MATINS
+
+Horizontal : en-tête de site, signature email, facture.
+Vertical : carte de visite, affiche, réseaux sociaux.
+couleur : sur fond clair (crème ou blanc)
+blanc-corail : sur fond bleu
+noir / blanc : impression une couleur, tampon
+photo-profil-1024.png : Instagram, fiche Google
+favicon.svg, favicon-32.png, apple-touch-icon.png : pour le site
+SVG = qualité parfaite à toute taille. PNG = fond transparent, 2000 px de large.
+
+Couleurs : bleu #0B3D91, corail #FF6B4A, crème #F5F0E6, encre #1E1A15
+Typo : Instrument Serif (licence libre OFL), textes en Instrument Sans

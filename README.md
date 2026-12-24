@@ -1,4 +1,4 @@
-# Studio Antibes : site vitrine et prise de commandes
+# Trois Matins : site vitrine et prise de commandes
 
 Astro + Tailwind 4, site statique avec une Netlify Function (`/api/commande`) qui transforme chaque commande en issue GitHub.
 
@@ -48,7 +48,7 @@ Copie le jeton : il n'apparaît qu'une fois. Ne le mets **jamais** dans le code.
 Crée un dépôt `studio-antibes` (public ou privé), puis :
 ```bash
 cd studio-antibes
-git init -b main && git add . && git commit -m "Site Studio Antibes"
+git init -b main && git add . && git commit -m "Site Trois Matins"
 git remote add origin https://github.com/<toi>/studio-antibes.git && git push -u origin main
 ```
 
@@ -65,7 +65,7 @@ git remote add origin https://github.com/<toi>/studio-antibes.git && git push -u
 
 ### 5. E-mail de confirmation au client (optionnel)
 1. Crée un compte sur resend.com (gratuit jusqu'à 3 000 e-mails par mois) et vérifie ton domaine. Il faut un nom de domaine : sans domaine, Resend n'envoie qu'à ta propre adresse.
-2. Ajoute `RESEND_API_KEY` et `MAIL_FROM` (ex. `Studio Antibes <contact@ton-domaine.fr>`) dans Netlify.
+2. Ajoute `RESEND_API_KEY` et `MAIL_FROM` (ex. `Trois Matins <contact@ton-domaine.fr>`) dans Netlify.
 
 Sans ces variables, la commande fonctionne quand même : seul l'e-mail n'est pas envoyé, et la page de confirmation ne l'annonce pas.
 
