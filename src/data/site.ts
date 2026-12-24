@@ -5,7 +5,7 @@ export const studio = {
   ville: 'Antibes',
   departement: 'Alpes-Maritimes',
   codePostal: '06600',
-  email: 'issavebobe9@gmail.com',
+  email: 'issavebobe8@gmail.com',
   telephone: '', // ex. '06 00 00 00 00'
   siret: 'SIRET en cours d’attribution', // à compléter
   responsable: 'Issa', // nom affiché dans les mentions légales
